@@ -1,0 +1,2160 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LivreurPlus Togo — Livraison Express & Courses à Lomé</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: #FDF8F3;
+      --bg-sand: #F6EDE4;
+      --bg-card: #FFFFFF;
+      --text-dark: #141413;
+      --text-muted: #5C5852;
+      --accent-orange: #E85D04;
+      --accent-orange-hover: #D05000;
+      --accent-soft: #FFE8D6;
+      --accent-ring: rgba(232, 93, 4, 0.14);
+      --accent-green: #16A34A;
+      --border-light: rgba(20, 20, 19, 0.08);
+      --shadow-sm: 0 4px 20px rgba(20, 20, 19, 0.04);
+      --shadow-lg: 0 24px 60px rgba(20, 20, 19, 0.12);
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-pill: 999px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--text-dark);
+    }
+
+    body {
+      overflow-x: hidden;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* =========================================================
+       SPLASH SCREEN / PREMIÈRE PAGE (STYLE INDE.HTML + MOTO)
+       ========================================================= */
+    .lp-launch {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      background: radial-gradient(circle at 50% 45%, rgba(232, 93, 4, 0.12), transparent 65%), #FDF8F3;
+      color: #141413;
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.65s ease, transform 0.65s ease;
+    }
+
+    .lp-launch.hide {
+      opacity: 0;
+      visibility: hidden;
+      transform: scale(1.03);
+      pointer-events: none;
+    }
+
+    .lp-launch__brand {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      animation: lpLaunchIn 0.55s ease-out both;
+    }
+
+    .lp-launch__wordmark {
+      font-size: clamp(2.3rem, 7vw, 3.6rem);
+      font-weight: 800;
+      letter-spacing: -0.05em;
+      line-height: 1;
+      color: #141413;
+    }
+
+    .lp-launch__wordmark span {
+      color: #E85D04;
+    }
+
+    .lp-launch__sub {
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #5C5852;
+    }
+
+    /* Route + Moto qui file sur l'écran de démarrage */
+    .lp-launch__road {
+      position: relative;
+      width: min(76vw, 290px);
+      height: 54px;
+      overflow: hidden;
+      border-bottom: 2px dashed rgba(232, 93, 4, 0.35);
+    }
+
+    .lp-launch__moto {
+      position: absolute;
+      bottom: 4px;
+      left: -70px;
+      width: 68px;
+      height: 44px;
+      animation: motoDash 1.9s cubic-bezier(0.45, 0.05, 0.55, 0.95) forwards;
+    }
+
+    .lp-launch__wind {
+      position: absolute;
+      bottom: 18px;
+      left: -40px;
+      width: 32px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #E85D04);
+      border-radius: 2px;
+      animation: motoDash 1.9s cubic-bezier(0.45, 0.05, 0.55, 0.95) forwards;
+    }
+
+    .lp-launch__progress {
+      position: relative;
+      width: 72px;
+      height: 3.5px;
+      overflow: hidden;
+      border-radius: 4px;
+      background: rgba(232, 93, 4, 0.18);
+    }
+
+    .lp-launch__progress::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 45%;
+      border-radius: inherit;
+      background: #E85D04;
+      animation: lpLaunchProgress 1.2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+    }
+
+    @keyframes motoDash {
+      0% { transform: translateX(0) rotate(-2deg); }
+      35% { transform: translateX(135px) rotate(-4deg); }
+      65% { transform: translateX(175px) rotate(0deg); }
+      100% { transform: translateX(380px) rotate(-3deg); }
+    }
+
+    @keyframes lpLaunchProgress {
+      from { transform: translateX(-100%); }
+      to { transform: translateX(240%); }
+    }
+
+    @keyframes lpLaunchIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.96); }
+      to { opacity: 1; transform: none; }
+    }
+
+    /* =========================================================
+       STYLES DU SITE (DESIGN IDENTIQUE À CODESOURCE.HTML)
+       ========================================================= */
+    .serif-italic {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-style: italic;
+      font-weight: 400;
+      color: var(--accent-orange);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .bracket-tag {
+      display: inline-block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+      margin-bottom: 14px;
+    }
+
+    .bracket-tag.italic-note {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-style: italic;
+      font-size: 1.05rem;
+      color: #6E6A63;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 15px 28px;
+      border-radius: var(--radius-pill);
+      text-decoration: none;
+      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+      border: none;
+      font-family: inherit;
+    }
+
+    .btn-primary {
+      background: var(--text-dark);
+      color: #FFFFFF;
+      box-shadow: 0 8px 20px rgba(20, 20, 19, 0.15);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-orange);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(232, 93, 4, 0.28);
+    }
+
+    .btn-secondary {
+      background: #FFFFFF;
+      color: var(--text-dark);
+      border: 1.5px solid var(--border-light);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--text-dark);
+      background: rgba(20, 20, 19, 0.03);
+    }
+
+    /* Navbar */
+    header {
+      position: fixed;
+      top: 16px;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 0 20px;
+    }
+
+    .nav-pill {
+      max-width: 1140px;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-pill);
+      padding: 12px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.04);
+    }
+
+    .logo {
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      color: var(--text-dark);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .logo span {
+      color: var(--accent-orange);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--text-dark);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-cta {
+      padding: 10px 20px;
+      font-size: 0.86rem;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 145px 0 80px;
+      text-align: center;
+      position: relative;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: -100px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 780px;
+      height: 450px;
+      background: radial-gradient(circle, rgba(232, 93, 4, 0.14) 0%, rgba(253, 248, 243, 0) 70%);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .new-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+      padding: 6px 16px 6px 8px;
+      border-radius: var(--radius-pill);
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow-sm);
+      animation: fadeDown 0.7s ease forwards;
+    }
+
+    .new-badge span {
+      background: var(--accent-orange);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      letter-spacing: 0.04em;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 5.6vw, 4.4rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1.07;
+      max-width: 920px;
+      margin: 0 auto 24px;
+    }
+
+    .hero h1 .serif-italic {
+      font-size: 1.12em;
+      display: inline-block;
+    }
+
+    .char-anim {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(18px);
+      animation: charReveal 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .hero p {
+      font-size: clamp(1.05rem, 2vw, 1.22rem);
+      color: var(--text-muted);
+      max-width: 680px;
+      margin: 0 auto 36px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* Mobile Showcase + Fausse Carte Maps & Moto */
+    .phone-showcase {
+      padding: 70px 0 90px;
+    }
+
+    .showcase-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+      background: var(--bg-sand);
+      border-radius: 36px;
+      padding: 56px;
+      border: 1px solid var(--border-light);
+    }
+
+    .showcase-info h2 {
+      font-size: clamp(2.1rem, 4vw, 3.2rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      margin-bottom: 32px;
+    }
+
+    .phone-tabs {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .phone-tab {
+      text-align: left;
+      background: rgba(255, 255, 255, 0.55);
+      border: 1.5px solid transparent;
+      padding: 18px 22px;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-family: inherit;
+    }
+
+    .phone-tab:hover { background: #FFFFFF; }
+    .phone-tab.active {
+      background: #FFFFFF;
+      border-color: var(--accent-orange);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tab-num {
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: var(--accent-orange);
+    }
+
+    .tab-title {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--text-dark);
+    }
+
+    .phone-stage {
+      display: flex;
+      justify-content: center;
+      position: relative;
+    }
+
+    .phone-glow {
+      position: absolute;
+      width: 310px;
+      height: 310px;
+      background: rgba(232, 93, 4, 0.16);
+      border-radius: 50%;
+      filter: blur(40px);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 0;
+    }
+
+    .iphone-frame {
+      position: relative;
+      z-index: 1;
+      width: 300px;
+      height: 600px;
+      background: #141413;
+      border-radius: 46px;
+      padding: 12px;
+      box-shadow: var(--shadow-lg), inset 0 0 0 2px #3A3A38;
+      animation: floatPhone 5s ease-in-out infinite;
+    }
+
+    .iphone-screen {
+      background: #FFFFFF;
+      width: 100%;
+      height: 100%;
+      border-radius: 36px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .dynamic-island {
+      width: 92px;
+      height: 24px;
+      background: #141413;
+      border-radius: 20px;
+      margin: 10px auto 8px;
+    }
+
+    .screen-view {
+      padding: 12px 16px;
+      flex: 1;
+      display: none;
+      flex-direction: column;
+      animation: fadeScreen 0.35s ease forwards;
+    }
+
+    .screen-view.active { display: flex; }
+
+    /* Carte Maps Stylée & Moto animée */
+    .lome-map-box {
+      position: relative;
+      width: 100%;
+      height: 225px;
+      background: #F4EFE6;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(20, 20, 19, 0.08);
+      margin-bottom: 12px;
+    }
+
+    .lome-map-box svg.map-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .map-pill-top {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(6px);
+      padding: 4px 10px;
+      border-radius: 99px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: #141413;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .map-eta-badge {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: #141413;
+      color: #FFFFFF;
+      padding: 5px 10px;
+      border-radius: 10px;
+      font-size: 0.68rem;
+      font-weight: 700;
+    }
+
+    /* Animation moto sur la carte */
+    .rider-marker {
+      animation: rideLome 7s ease-in-out infinite alternate;
+    }
+
+    @keyframes rideLome {
+      0%   { transform: translate(38px, 165px); }
+      35%  { transform: translate(112px, 128px); }
+      70%  { transform: translate(178px, 84px); }
+      100% { transform: translate(222px, 46px); }
+    }
+
+    .product-card-demo {
+      background: #141413;
+      color: #fff;
+      border-radius: 16px;
+      padding: 16px;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .product-bottles {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin: 10px 0;
+    }
+
+    .bottle {
+      width: 62px;
+      height: 68px;
+      background: linear-gradient(180deg, #2D180A, #180E07);
+      border: 1px solid #E85D04;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 4px;
+      font-size: 0.6rem;
+      font-weight: 800;
+      color: #FDBA74;
+    }
+
+    .demo-buy-btn {
+      background: var(--accent-green);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 11px;
+      border-radius: 10px;
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    .demo-cart-btn {
+      border: 1px solid #E5E5E5;
+      color: var(--text-dark);
+      font-weight: 600;
+      font-size: 0.76rem;
+      padding: 9px;
+      border-radius: 10px;
+      text-align: center;
+      margin-top: 8px;
+    }
+
+    /* Section Carte & Suivi Grand Format */
+    .live-map-banner {
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-radius: 28px;
+      padding: 28px;
+      margin-bottom: 36px;
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .wide-map-container {
+      position: relative;
+      height: 250px;
+      background: #F4EFE6;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid rgba(20, 20, 19, 0.08);
+    }
+
+    .wide-rider {
+      animation: rideWideLome 8s ease-in-out infinite alternate;
+    }
+
+    @keyframes rideWideLome {
+      0%   { transform: translate(55px, 185px); }
+      33%  { transform: translate(195px, 145px); }
+      66%  { transform: translate(335px, 95px); }
+      100% { transform: translate(465px, 55px); }
+    }
+
+    /* Stats */
+    .stats-section {
+      padding: 60px 0;
+      text-align: center;
+    }
+
+    .stats-section h2 {
+      font-size: clamp(1.9rem, 3.6vw, 2.8rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      max-width: 720px;
+      margin: 0 auto 48px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .stat-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 32px 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stat-number {
+      font-size: clamp(2rem, 3.2vw, 2.7rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      color: var(--text-dark);
+      margin-bottom: 6px;
+    }
+
+    .stat-number span { color: var(--accent-orange); }
+
+    .stat-label {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* Marquee */
+    .marquee-wrapper {
+      padding: 34px 0;
+      overflow: hidden;
+      border-top: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
+      background: rgba(255, 255, 255, 0.45);
+      margin: 30px 0 70px;
+    }
+
+    .marquee-caption {
+      text-align: center;
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: scrollMarquee 26s linear infinite;
+    }
+
+    .marquee-track:hover { animation-play-state: paused; }
+
+    .marquee-group {
+      display: flex;
+      align-items: center;
+      gap: 54px;
+      padding-right: 54px;
+    }
+
+    .media-logo {
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: #8C867E;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      transition: color 0.2s;
+    }
+
+    .media-logo:hover { color: var(--text-dark); }
+
+    /* Sections */
+    .section-pad { padding: 65px 0 85px; }
+
+    .section-header {
+      text-align: center;
+      max-width: 760px;
+      margin: 0 auto 52px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      margin-bottom: 16px;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 1.06rem;
+    }
+
+    /* Comparison */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+    }
+
+    .compare-card {
+      border-radius: 28px;
+      padding: 38px;
+      border: 1px solid var(--border-light);
+    }
+
+    .compare-card.old {
+      background: #F4EFEA;
+      color: var(--text-muted);
+    }
+
+    .compare-card.yelen {
+      background: #FFFFFF;
+      border: 2px solid var(--accent-orange);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .compare-card h3 {
+      font-size: 1.4rem;
+      font-weight: 800;
+      margin-bottom: 24px;
+      color: var(--text-dark);
+    }
+
+    .compare-card.yelen h3 { color: var(--accent-orange); }
+
+    .compare-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .compare-list li {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      font-size: 0.96rem;
+    }
+
+    .icon-x {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.06);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+
+    .icon-check {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: var(--accent-orange);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-weight: 800;
+      font-size: 0.85rem;
+    }
+
+    /* Bento Grid */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .bento-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-radius: 28px;
+      padding: 36px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .bento-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .bento-tag {
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--accent-orange);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .bento-card h3 {
+      font-size: 1.45rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .bento-card p {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+    }
+
+    /* Services & Formules Grid */
+    .filter-bar {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+    }
+
+    .filter-btn {
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+      padding: 9px 18px;
+      border-radius: var(--radius-pill);
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--text-dark);
+      color: #FFFFFF;
+      border-color: var(--text-dark);
+    }
+
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .item-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-radius: 24px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .item-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .item-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-soft);
+      color: var(--accent-orange);
+      margin-bottom: 12px;
+      width: fit-content;
+    }
+
+    .item-card h3 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .item-desc {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-bottom: 18px;
+    }
+
+    .item-price {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+      color: var(--text-dark);
+    }
+
+    .item-card.hidden { display: none; }
+
+    /* Steps Section */
+    .steps-section {
+      padding: 70px 0;
+      background: var(--bg-sand);
+      border-radius: 40px;
+      margin: 0 20px;
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
+      margin-top: 44px;
+    }
+
+    .step-card {
+      background: #FFFFFF;
+      border-radius: 22px;
+      padding: 28px 24px;
+      border: 1px solid var(--border-light);
+    }
+
+    .step-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--text-dark);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #DCFCE7;
+      color: #15803D;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 10px;
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      background: #16A34A;
+      border-radius: 50%;
+      animation: pulseDot 1.6s infinite;
+    }
+
+    /* Order & Dispatch Box */
+    .cod-box {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 48px;
+      align-items: center;
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-radius: 34px;
+      padding: 52px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .checkout-widget {
+      background: var(--bg-cream);
+      border: 1px solid var(--border-light);
+      border-radius: 24px;
+      padding: 26px;
+    }
+
+    .pay-option {
+      background: #FFFFFF;
+      border: 2px solid var(--border-light);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 12px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .pay-option.selected {
+      border-color: var(--accent-orange);
+      background: #FFFBF7;
+    }
+
+    .quick-input {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--border-light);
+      font-family: inherit;
+      font-size: 0.88rem;
+      margin-bottom: 10px;
+      background: #FFFFFF;
+    }
+
+    /* Circular Payment Arc Section */
+    .payments-arc-section {
+      padding: 60px 0 80px;
+      text-align: center;
+    }
+
+    .payments-arc-section h2 {
+      font-size: clamp(1.9rem, 4.2vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      max-width: 720px;
+      margin: 0 auto 36px;
+    }
+
+    .arc-stage {
+      position: relative;
+      width: 100%;
+      max-width: 780px;
+      height: 360px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+
+    .orbit-ring {
+      position: absolute;
+      width: 660px;
+      height: 660px;
+      left: 50%;
+      top: 55px;
+      transform: translateX(-50%) rotate(0deg);
+      border-radius: 50%;
+      border: 1.5px dashed rgba(232, 93, 4, 0.35);
+      animation: orbitSpin 36s linear infinite;
+    }
+
+    .arc-stage:hover .orbit-ring,
+    .arc-stage:hover .orbit-node-inner {
+      animation-play-state: paused;
+    }
+
+    .orbit-node {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 74px;
+      height: 74px;
+      margin-left: -37px;
+      margin-top: -37px;
+      transform: rotate(var(--angle)) translateY(-330px) rotate(calc(-1 * var(--angle)));
+    }
+
+    .orbit-node-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 2px solid #F7C59F;
+      box-shadow: 0 10px 25px rgba(20, 20, 19, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.72rem;
+      letter-spacing: -0.02em;
+      cursor: pointer;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      animation: counterSpin 36s linear infinite;
+    }
+
+    .orbit-node-inner:hover,
+    .orbit-node-inner.active {
+      border-color: var(--accent-orange);
+      box-shadow: 0 12px 28px rgba(232, 93, 4, 0.24);
+      transform: scale(1.12);
+    }
+
+    .inner-arc-accent {
+      position: absolute;
+      width: 420px;
+      height: 420px;
+      left: 50%;
+      top: 175px;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      border-top: 1.5px solid rgba(232, 93, 4, 0.22);
+      pointer-events: none;
+    }
+
+    .center-pill {
+      position: absolute;
+      left: 50%;
+      bottom: 42px;
+      transform: translateX(-50%);
+      background: #FFFFFF;
+      border: 1px solid rgba(20, 20, 19, 0.07);
+      box-shadow: 0 10px 30px rgba(20, 20, 19, 0.07);
+      padding: 12px 22px;
+      border-radius: var(--radius-pill);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      white-space: nowrap;
+      z-index: 5;
+    }
+
+    .dot-orange {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent-orange);
+      box-shadow: 0 0 0 4px var(--accent-ring);
+      animation: pulse 1.8s infinite;
+    }
+
+    /* Final CTA */
+    .final-cta {
+      background: #141413;
+      color: #FFFFFF;
+      border-radius: 36px;
+      padding: 80px 32px;
+      text-align: center;
+      margin-bottom: 70px;
+    }
+
+    .final-cta h2 {
+      font-size: clamp(2rem, 4.2vw, 3.2rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      max-width: 760px;
+      margin: 0 auto 24px;
+      line-height: 1.1;
+    }
+
+    .final-cta .btn-primary { background: var(--accent-orange); }
+    .final-cta .btn-primary:hover { background: #FF6B0A; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 20, 19, 0.55);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 2000;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      background: #FFFFFF;
+      border-radius: 28px;
+      padding: 32px;
+      max-width: 480px;
+      width: 100%;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .modal-field {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border-light);
+      font-family: inherit;
+      font-size: 0.94rem;
+      margin-bottom: 14px;
+      background: var(--bg-cream);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border-light);
+      padding: 60px 0 40px;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 36px;
+      margin-bottom: 44px;
+    }
+
+    .footer-col h4 {
+      color: var(--text-dark);
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .footer-col a {
+      display: block;
+      color: var(--text-muted);
+      text-decoration: none;
+      margin-bottom: 9px;
+    }
+
+    .footer-col a:hover { color: var(--accent-orange); }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes charReveal {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes floatPhone {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    @keyframes fadeScreen {
+      from { opacity: 0; transform: scale(0.97); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes scrollMarquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.5); opacity: 0.5; }
+    }
+
+    @keyframes orbitSpin {
+      from { transform: translateX(-50%) rotate(0deg); }
+      to { transform: translateX(-50%) rotate(360deg); }
+    }
+
+    @keyframes counterSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(-360deg); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.3); opacity: 0.7; }
+    }
+
+    @media (max-width: 960px) {
+      .showcase-grid, .compare-grid, .bento-grid, .cod-box, .catalog-grid, .live-map-banner {
+        grid-template-columns: 1fr;
+      }
+      .stats-grid, .steps-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .nav-links { display: none; }
+    }
+
+    @media (max-width: 640px) {
+      .arc-stage { height: 290px; }
+      .orbit-ring { width: 460px; height: 460px; top: 45px; }
+      .orbit-node {
+        width: 58px;
+        height: 58px;
+        margin-left: -29px;
+        margin-top: -29px;
+        transform: rotate(var(--angle)) translateY(-230px) rotate(calc(-1 * var(--angle)));
+      }
+      .orbit-node-inner { font-size: 0.62rem; }
+      .center-pill { bottom: 20px; font-size: 0.82rem; padding: 10px 16px; }
+    }
+
+    @media (max-width: 560px) {
+      .stats-grid, .steps-grid, .footer-grid { grid-template-columns: 1fr; }
+      .showcase-grid, .cod-box { padding: 28px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================
+       PREMIÈRE PAGE / SPLASH SCREEN (LIVREUR+ TOGO + MOTO)
+       ========================================================= -->
+  <div id="livreurplus-boot" class="lp-launch" role="status" aria-label="LivreurPlus Togo">
+    <div class="lp-launch__brand">
+      <div class="lp-launch__wordmark">Livreur<span>+</span></div>
+      <div class="lp-launch__sub">TOGO · LOMÉ EXPRESS</div>
+    </div>
+
+    <div class="lp-launch__road" aria-hidden="true">
+      <div class="lp-launch__wind"></div>
+      <!-- Icône SVG Moto de livraison qui file -->
+      <svg class="lp-launch__moto" viewBox="0 0 96 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Boîte de livraison arrière -->
+        <rect x="10" y="14" width="22" height="18" rx="4" fill="#E85D04"/>
+        <path d="M15 21H27M21 17V25" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+        <!-- Pilote stylisé -->
+        <circle cx="48" cy="11" r="6.5" fill="#141413"/>
+        <path d="M51 9.5H54.5C55.3 9.5 56 10.2 56 11C56 11.8 55.3 12.5 54.5 12.5H51V9.5Z" fill="#FFE8D6"/>
+        <path d="M37 32L44 19L55 24L61 23" stroke="#141413" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- Châssis moto -->
+        <path d="M24 38H58L66 25" stroke="#E85D04" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M32 38L42 29H54L62 38" fill="#141413"/>
+        <!-- Phare avant -->
+        <polygon points="69,24 88,19 88,30" fill="url(#headlightGrad)" opacity="0.7"/>
+        <!-- Roue arrière -->
+        <circle cx="23" cy="43" r="10.5" fill="#141413"/>
+        <circle cx="23" cy="43" r="4.5" fill="#FDF8F3"/>
+        <!-- Roue avant -->
+        <circle cx="69" cy="43" r="10.5" fill="#141413"/>
+        <circle cx="69" cy="43" r="4.5" fill="#FDF8F3"/>
+        <defs>
+          <linearGradient id="headlightGrad" x1="69" y1="24" x2="88" y2="24" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#E85D04"/>
+            <stop offset="1" stop-color="#E85D04" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+
+    <span class="lp-launch__progress" aria-hidden="true"></span>
+  </div>
+
+  <!-- Header Navigation -->
+  <header>
+    <div class="nav-pill">
+      <a href="#" class="logo">Livreur<span>+</span> TOGO</a>
+      <nav class="nav-links">
+        <a href="#services">Tarifs & Formules</a>
+        <a href="#pourquoi">Pourquoi nous</a>
+        <a href="#expertises">Services</a>
+        <a href="#paiements">Paiements</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="btn btn-secondary nav-cta" onclick="openModal('Devenir Partenaire LivreurPlus')">Devenir partenaire</button>
+        <a href="#commander" class="btn btn-primary nav-cta">Commander un livreur</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <div class="new-badge">
+        <span>Lomé Express</span>
+        Livraison rapide · +228 99 50 06 69
+      </div>
+
+      <h1>
+        Vos colis, plis et commandes livrés à Lomé, <br>
+        <span class="serif-italic" id="animated-phrase">en express.</span>
+      </h1>
+
+      <p>
+        LivreurPlus Togo (Livreur+ TOGO) assure la prise en charge rapide de vos commandes, colis, documents et livraisons partenaires pour restaurants, boutiques et sites e-commerce dans tous les quartiers de Lomé.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#commander" class="btn btn-primary">Envoyer un colis maintenant</a>
+        <button class="btn btn-secondary" onclick="openModal('Partenariat Restaurant / Boutique / E-commerce')">Devenir partenaire pro</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Mobile Showcase avec Fausse Carte Maps & Moto animée -->
+  <section class="phone-showcase reveal">
+    <div class="container">
+      <div class="showcase-grid">
+        <div class="showcase-info">
+          <span class="bracket-tag">[ Livreur+ TOGO sur WhatsApp & Mobile ]</span>
+          <h2>Votre coursier à Lomé <br><span class="serif-italic">en temps réel.</span></h2>
+
+          <div class="phone-tabs">
+            <button class="phone-tab active" data-screen="dashboard">
+              <span class="tab-num">01</span>
+              <span class="tab-title">Carte Lomé & moto en cours de livraison</span>
+            </button>
+            <button class="phone-tab" data-screen="store">
+              <span class="tab-num">02</span>
+              <span class="tab-title">Expédition colis, plis & partenaires e-commerce</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="phone-stage">
+          <div class="phone-glow"></div>
+          <div class="iphone-frame">
+            <div class="iphone-screen">
+              <div class="dynamic-island"></div>
+
+              <!-- Screen 01 : Fausse Carte Maps Lomé + Moto qui roule -->
+              <div class="screen-view active" id="screen-dashboard">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                  <strong style="font-size:0.95rem;">Course en direct · Lomé</strong>
+                  <span style="font-size:0.7rem;background:#FFE8D6;color:#E85D04;padding:3px 9px;border-radius:99px;font-weight:700;">En route</span>
+                </div>
+
+                <!-- Fausse carte GPS interactive stylisée -->
+                <div class="lome-map-box">
+                  <svg class="map-canvas" viewBox="0 0 260 225" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Fond carte urbaine Lomé -->
+                    <rect width="260" height="225" fill="#F4EFE6"/>
+                    <!-- Océan Atlantique / Plage au sud-est -->
+                    <path d="M180 225L260 175V225H180Z" fill="#DCEEF8"/>
+                    <path d="M175 225L260 171" stroke="#93C5FD" stroke-width="2"/>
+                    <!-- Blocs quartiers -->
+                    <rect x="18" y="24" width="54" height="36" rx="6" fill="#EAE3D5"/>
+                    <rect x="88" y="20" width="66" height="44" rx="6" fill="#EAE3D5"/>
+                    <rect x="172" y="22" width="68" height="40" rx="6" fill="#EAE3D5"/>
+                    <rect x="20" y="82" width="62" height="52" rx="6" fill="#EAE3D5"/>
+                    <rect x="102" y="86" width="58" height="46" rx="6" fill="#E3EAD8"/>
+                    <rect x="180" y="84" width="62" height="54" rx="6" fill="#EAE3D5"/>
+                    <rect x="24" y="152" width="76" height="48" rx="6" fill="#EAE3D5"/>
+                    <rect x="118" y="150" width="54" height="44" rx="6" fill="#EAE3D5"/>
+                    <!-- Grands boulevards Lomé -->
+                    <path d="M0 70H260M0 142H260M82 0V225M166 0V225" stroke="#FFFFFF" stroke-width="6"/>
+                    <!-- Tracé GPS de la course -->
+                    <path d="M38 165L112 128L178 84L222 46" stroke="rgba(232,93,4,0.22)" stroke-width="7" stroke-linecap="round"/>
+                    <path d="M38 165L112 128L178 84L222 46" stroke="#E85D04" stroke-width="3" stroke-dasharray="5 5" stroke-linecap="round"/>
+                    <!-- Point Départ (Tokoin) -->
+                    <circle cx="38" cy="165" r="6" fill="#141413"/>
+                    <circle cx="38" cy="165" r="2.5" fill="#FFFFFF"/>
+                    <text x="16" y="182" fill="#141413" font-size="8" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">Tokoin</text>
+                    <!-- Point Arrivée (Agoè) -->
+                    <circle cx="222" cy="46" r="7" fill="#16A34A"/>
+                    <circle cx="222" cy="46" r="3" fill="#FFFFFF"/>
+                    <text x="205" y="34" fill="#15803D" font-size="8" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">Agoè</text>
+
+                    <!-- Moto stylisée en déplacement sur l'itinéraire -->
+                    <g class="rider-marker">
+                      <circle cx="0" cy="0" r="15" fill="rgba(232, 93, 4, 0.22)"/>
+                      <circle cx="0" cy="0" r="11" fill="#E85D04" stroke="#FFFFFF" stroke-width="2"/>
+                      <!-- Icône moto blanche -->
+                      <circle cx="-4" cy="3" r="2.2" fill="#FFFFFF"/>
+                      <circle cx="4.5" cy="3" r="2.2" fill="#FFFFFF"/>
+                      <path d="M-4 3L-1 -2H3L4.5 3M0 -2L2 -5H4.5" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </g>
+                  </svg>
+
+                  <div class="map-pill-top">
+                    <span class="live-dot"></span> Coursier #TG-04
+                  </div>
+                  <div class="map-eta-badge">Arrivée ~12 min</div>
+                </div>
+
+                <div style="font-size:0.78rem;font-weight:700;margin:4px 0 8px;">Courses récentes à Lomé</div>
+                <div style="background:#F9F9F8;padding:10px;border-radius:12px;margin-bottom:7px;display:flex;justify-content:space-between;font-size:0.75rem;">
+                  <div><strong>Tokoin → Agoè Assiyéyé</strong><br><span style="color:#666;">Colis e-commerce · Livré</span></div>
+                  <strong>1 500 FCFA</strong>
+                </div>
+                <div style="background:#F9F9F8;padding:10px;border-radius:12px;margin-bottom:7px;display:flex;justify-content:space-between;font-size:0.75rem;">
+                  <div><strong>Adidogomé → Bè Klikamé</strong><br><span style="color:#666;">Commande restaurant</span></div>
+                  <strong>1 500 FCFA</strong>
+                </div>
+                <div style="background:#F9F9F8;padding:10px;border-radius:12px;display:flex;justify-content:space-between;font-size:0.75rem;">
+                  <div><strong>Hédzranawoé → Baguida</strong><br><span style="color:#666;">Pli urgent · Express</span></div>
+                  <strong>2 000 FCFA</strong>
+                </div>
+              </div>
+
+              <!-- Screen 02 -->
+              <div class="screen-view" id="screen-store">
+                <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
+                  <div style="width:24px;height:24px;border-radius:50%;background:#E85D04;color:#fff;display:flex;align-items:center;justify-content:center;font-size:0.7rem;font-weight:800;">L+</div>
+                  <strong style="font-size:0.88rem;">Livreur+ TOGO</strong>
+                </div>
+                <div class="product-card-demo">
+                  <div style="font-size:0.65rem;letter-spacing:0.1em;color:#FB923C;font-weight:700;">DISPATCH EXPRESS LOMÉ</div>
+                  <div class="product-bottles">
+                    <div class="bottle">COLIS<br>EXPRESS</div>
+                    <div class="bottle">REPAS<br>CHAUDS</div>
+                    <div class="bottle">PLIS &<br>DOCS</div>
+                  </div>
+                </div>
+                <span style="font-size:0.68rem;color:#16A34A;font-weight:700;">Disponible 7j/7 · +228 99 50 06 69</span>
+                <div style="font-weight:800;font-size:0.95rem;line-height:1.25;margin:3px 0;">Course Express Intra-Lomé</div>
+                <div style="font-weight:800;font-size:1.05rem;margin-bottom:6px;">À partir de 1 000 FCFA</div>
+                <div class="demo-buy-btn">Commander sur WhatsApp</div>
+                <div class="demo-cart-btn">@livreurplus.tg · Instagram & FB</div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trust & Numbers -->
+  <section class="stats-section reveal">
+    <div class="container">
+      <span class="bracket-tag">[ Logistique urbaine à Lomé ]</span>
+      <h2>La réactivité d'un coursier dédié pour chaque quartier de Lomé</h2>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-number"><span class="counter" data-target="35">0</span> <span>min</span></div>
+          <div class="stat-label">Délai moyen de livraison en ville</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number"><span class="counter" data-target="45">0</span><span>+</span></div>
+          <div class="stat-label">Quartiers du Grand Lomé couverts</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number"><span class="counter" data-target="100">0</span><span>%</span></div>
+          <div class="stat-label">Suivi direct par appel & WhatsApp</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">7j<span>/7</span></div>
+          <div class="stat-label">Partenaire boutiques, restos & particuliers</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Marquee -->
+  <div class="marquee-wrapper">
+    <div class="marquee-caption">QUARTIERS & ZONES DESSERVIES À LOMÉ</div>
+    <div class="marquee-track">
+      <div class="marquee-group">
+        <span class="media-logo">Tokoin · Hédzranawoé</span>
+        <span class="media-logo">Agoè-Nyivé · Légbassito</span>
+        <span class="media-logo">Adidogomé · Ségbé</span>
+        <span class="media-logo">Bè · Kodjoviakopé</span>
+        <span class="media-logo">Baguida · Avepozo</span>
+        <span class="media-logo">Kégué · Djidjolé</span>
+      </div>
+      <div class="marquee-group" aria-hidden="true">
+        <span class="media-logo">Tokoin · Hédzranawoé</span>
+        <span class="media-logo">Agoè-Nyivé · Légbassito</span>
+        <span class="media-logo">Adidogomé · Ségbé</span>
+        <span class="media-logo">Bè · Kodjoviakopé</span>
+        <span class="media-logo">Baguida · Avepozo</span>
+        <span class="media-logo">Kégué · Djidjolé</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Why LivreurPlus Togo vs Improvisation -->
+  <section class="section-pad reveal" id="pourquoi">
+    <div class="container">
+      <div class="section-header">
+        <span class="bracket-tag">[ Fiabilité & Rapidité ]</span>
+        <h2>Les retards font perdre des clients. <span class="serif-italic">LivreurPlus sécurise vos ventes.</span></h2>
+        <p>Confiez vos livraisons quotidiennes à une équipe organisée à Lomé pour honorer chaque commande client avec ponctualité.</p>
+      </div>
+
+      <div class="compare-grid">
+        <div class="compare-card old">
+          <h3>Livraison non structurée</h3>
+          <ul class="compare-list">
+            <li><span class="icon-x">–</span><div><strong>Coursiers introuvables aux heures de pointe</strong><br>Commandes en attente et clients impatients sur WhatsApp ou Instagram.</div></li>
+            <li><span class="icon-x">–</span><div><strong>Aucune visibilité sur le trajet</strong><br>Difficile de savoir où se trouve le colis entre le point de retrait et le client.</div></li>
+            <li><span class="icon-x">–</span><div><strong>Mauvaise gestion des encaissements</strong><br>Retards dans le retour des fonds encaissés à la livraison.</div></li>
+            <li><span class="icon-x">–</span><div><strong>Colis fragiles ou repas mal transportés</strong><br>Risque d'insatisfaction client et perte de crédibilité pour votre marque.</div></li>
+          </ul>
+        </div>
+
+        <div class="compare-card yelen">
+          <h3>Approche LivreurPlus Togo (Livreur+ TOGO)</h3>
+          <ul class="compare-list">
+            <li><span class="icon-check">✓</span><div><strong>Prise en charge immédiate sur WhatsApp</strong><br>Un seul numéro direct (+228 99 50 06 69) pour déclencher votre course en quelques secondes.</div></li>
+            <li><span class="icon-check">✓</span><div><strong>Couverture complète du Grand Lomé</strong><br>De Baguida à Adidogomé, d'Agoè au Centre-ville, nos livreurs maîtrisent chaque axe.</div></li>
+            <li><span class="icon-check">✓</span><div><strong>Encaissement à la livraison sécurisé</strong><br>Nous collectons le montant de vos ventes auprès du client et vous le reversons rapidement.</div></li>
+            <li><span class="icon-check">✓</span><div><strong>Service dédié aux professionnels & particuliers</strong><br>Restaurants, boutiques en ligne, pharmacies, entreprises et courses personnelles.</div></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Expertises Bento Grid -->
+  <section class="section-pad reveal" id="expertises">
+    <div class="container">
+      <div class="section-header">
+        <span class="bracket-tag">[ Nos prestations à Lomé ]</span>
+        <h2>Colis, repas, documents et <span class="serif-italic">livraisons partenaires.</span></h2>
+      </div>
+
+      <div class="bento-grid">
+        <div class="bento-card">
+          <span class="bento-tag">LIVRAISON EXPRESS</span>
+          <h3>Colis & courses à la demande</h3>
+          <p>Envoi rapide de paquets, vêtements, accessoires, pièces détachées ou achats personnels d'un point A à un point B partout à Lomé.</p>
+        </div>
+        <div class="bento-card">
+          <span class="bento-tag">E-COMMERCE & BOUTIQUES</span>
+          <h3>Partenaire vendeurs en ligne</h3>
+          <p>Ramassage en boutique ou à domicile, livraison chez vos clients finaux et encaissement à la livraison (Cash on Delivery ou Mobile Money).</p>
+        </div>
+        <div class="bento-card">
+          <span class="bento-tag">RESTAURATION & FOOD</span>
+          <h3>Livraison de commandes restaurants</h3>
+          <p>Acheminement rapide de plats chauds, pâtisseries et boissons pour restaurants, fast-foods et traiteurs de Lomé.</p>
+        </div>
+        <div class="bento-card">
+          <span class="bento-tag">PLIS & DOCUMENTS</span>
+          <h3>Courses administratives & urgentes</h3>
+          <p>Transport discret et sécurisé de courriers, factures, contrats, invitations et dossiers professionnels pour entreprises et particuliers.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services & Tarifs Catalog -->
+  <section class="section-pad reveal" id="services">
+    <div class="container">
+      <div class="section-header">
+        <span class="bracket-tag">[ Tarifs & Formules ]</span>
+        <h2>Commandez une course ou <span class="serif-italic">activez un partenariat.</span></h2>
+        <p>Choisissez la formule adaptée à votre besoin à Lomé et validez directement votre demande avec notre équipe.</p>
+      </div>
+
+      <div class="filter-bar">
+        <button class="filter-btn active" onclick="filterItems('all', this)">Toutes les offres</button>
+        <button class="filter-btn" onclick="filterItems('course', this)">Courses Express</button>
+        <button class="filter-btn" onclick="filterItems('partenaire', this)">Partenaires Pro</button>
+      </div>
+
+      <div class="catalog-grid">
+        <div class="item-card" data-category="course">
+          <div>
+            <span class="item-badge">Course · Zone Proche</span>
+            <h3>Livraison Express Quartier</h3>
+            <p class="item-desc">Idéal pour les courses rapides de proximité (colis léger, repas, pli urgent) dans un même secteur de Lomé.</p>
+          </div>
+          <div>
+            <div class="item-price">1 000 FCFA</div>
+            <button class="btn btn-primary" style="width:100%;" onclick="addToCheckout('Livraison Express Quartier', 1000)">Réserver cette course</button>
+          </div>
+        </div>
+
+        <div class="item-card" data-category="course">
+          <div>
+            <span class="item-badge">Course · Inter-quartiers</span>
+            <h3>Livraison Grand Lomé</h3>
+            <p class="item-desc">Liaison directe entre deux zones éloignées (ex: Tokoin ↔ Agoè, Adidogomé ↔ Bè, Hédzranawoé ↔ Baguida).</p>
+          </div>
+          <div>
+            <div class="item-price">1 500 FCFA</div>
+            <button class="btn btn-primary" style="width:100%;" onclick="addToCheckout('Livraison Grand Lomé', 1500)">Réserver cette course</button>
+          </div>
+        </div>
+
+        <div class="item-card" data-category="partenaire">
+          <div>
+            <span class="item-badge">Pro · Boutique & Resto</span>
+            <h3>Pack Partenaire E-commerce / Resto</h3>
+            <p class="item-desc">Tarifs préférentiels sur volume, tournées quotidiennes, suivi prioritaire sur WhatsApp et reversement rapide des encaissements.</p>
+          </div>
+          <div>
+            <div class="item-price">Sur devis · 0 FCFA d'inscription</div>
+            <button class="btn btn-primary" style="width:100%;" onclick="openModal('Devenir Partenaire Boutique / Restaurant')">Devenir partenaire</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works + Grande Carte GPS Lomé -->
+  <section class="steps-section reveal" id="comment">
+    <div class="container">
+      <div class="section-header" style="margin-bottom:24px;">
+        <span class="bracket-tag">[ Suivi & Fonctionnement ]</span>
+        <h2>Écrivez. Expédiez. <span class="serif-italic">C'est livré à Lomé.</span></h2>
+      </div>
+
+      <!-- Bannière Carte GPS Large avec Moto en mouvement -->
+      <div class="live-map-banner">
+        <div class="wide-map-container">
+          <svg width="100%" height="100%" viewBox="0 0 540 250" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="540" height="250" fill="#F4EFE6"/>
+            <!-- Côte Atlantique Lomé -->
+            <path d="M0 250L540 198V250H0Z" fill="#DCEEF8"/>
+            <path d="M0 248L540 196" stroke="#93C5FD" stroke-width="2.5"/>
+            <!-- Zones urbaines -->
+            <rect x="24" y="22" width="110" height="48" rx="8" fill="#EAE3D5"/>
+            <rect x="160" y="22" width="130" height="48" rx="8" fill="#EAE3D5"/>
+            <rect x="318" y="22" width="190" height="48" rx="8" fill="#EAE3D5"/>
+            <rect x="24" y="92" width="110" height="58" rx="8" fill="#EAE3D5"/>
+            <rect x="160" y="92" width="130" height="58" rx="8" fill="#E3EAD8"/>
+            <rect x="318" y="92" width="190" height="58" rx="8" fill="#EAE3D5"/>
+            <rect x="24" y="170" width="180" height="34" rx="8" fill="#EAE3D5"/>
+            <!-- Axes routiers -->
+            <path d="M0 80H540M0 160H540M146 0V250M304 0V250" stroke="#FFFFFF" stroke-width="7"/>
+            <!-- Itinéraire actif -->
+            <path d="M55 185L195 145L335 95L465 55" stroke="rgba(232,93,4,0.22)" stroke-width="9" stroke-linecap="round"/>
+            <path d="M55 185L195 145L335 95L465 55" stroke="#E85D04" stroke-width="3.5" stroke-dasharray="7 6" stroke-linecap="round"/>
+            <!-- Repères quartiers -->
+            <circle cx="55" cy="185" r="7" fill="#141413"/>
+            <text x="34" y="206" fill="#141413" font-size="11" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">Adidogomé</text>
+            <circle cx="195" cy="145" r="5" fill="#E85D04"/>
+            <text x="172" y="133" fill="#5C5852" font-size="10" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">Tokoin</text>
+            <circle cx="335" cy="95" r="5" fill="#E85D04"/>
+            <text x="315" y="83" fill="#5C5852" font-size="10" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">Hédzranawoé</text>
+            <circle cx="465" cy="55" r="8" fill="#16A34A"/>
+            <text x="445" y="38" fill="#15803D" font-size="11" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">Baguida</text>
+
+            <!-- Moto stylisée qui roule sur la carte -->
+            <g class="wide-rider">
+              <circle cx="0" cy="0" r="20" fill="rgba(232, 93, 4, 0.2)"/>
+              <circle cx="0" cy="0" r="14" fill="#E85D04" stroke="#FFFFFF" stroke-width="2.5"/>
+              <circle cx="-5.5" cy="4" r="2.8" fill="#FFFFFF"/>
+              <circle cx="5.5" cy="4" r="2.8" fill="#FFFFFF"/>
+              <path d="M-5.5 4L-1.5 -2.5H3.5L5.5 4M0 -2.5L2.5 -6.5H5.5" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+          </svg>
+          <div class="map-pill-top">
+            <span class="live-dot"></span> Flotte active · Grand Lomé
+          </div>
+          <div class="map-eta-badge">+228 99 50 06 69</div>
+        </div>
+
+        <div>
+          <span class="bracket-tag">[ Dispatch en temps réel ]</span>
+          <h3 style="font-size:1.5rem;font-weight:800;line-height:1.2;margin-bottom:12px;">
+            Un coursier proche de votre point de départ à tout moment.
+          </h3>
+          <p style="color:var(--text-muted);font-size:0.95rem;margin-bottom:18px;">
+            Dès réception de votre message sur WhatsApp, le livreur le plus proche est affecté à votre course pour récupérer votre colis ou commande sans attente.
+          </p>
+          <a href="https://wa.me/22899500669?text=Bonjour%20LivreurPlus%20Togo%2C%20je%20souhaite%20envoyer%20un%20colis%20%C3%A0%20Lom%C3%A9." target="_blank" rel="noopener" class="btn btn-primary">
+            Lancer une course WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <h3>Indiquez le trajet</h3>
+          <p style="color:var(--text-muted);font-size:0.93rem;margin-top:8px;">Point de départ, quartier de destination et nature du colis.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <h3>Un coursier est affecté</h3>
+          <p style="color:var(--text-muted);font-size:0.93rem;margin-top:8px;">Confirmation immédiate via WhatsApp au +228 99 50 06 69.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <div class="live-pill"><span class="live-dot"></span> Colis livré · Mixx / Moov / Cash</div>
+          <h3>Livraison & encaissement</h3>
+          <p style="color:var(--text-muted);font-size:0.93rem;margin-top:8px;">Remise en main propre et encaissement sécurisé si demandé.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">4</div>
+          <h3>Confirmation reçue</h3>
+          <p style="color:var(--text-muted);font-size:0.93rem;margin-top:8px;">Vous êtes notifié dès que le destinataire reçoit sa commande.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Order & Dispatch Section -->
+  <section class="section-pad reveal" id="commander">
+    <div class="container">
+      <div class="cod-box">
+        <div>
+          <span class="bracket-tag">[ Commande rapide ]</span>
+          <h2 style="font-size:clamp(1.9rem,3.5vw,2.7rem);font-weight:800;line-height:1.12;margin-bottom:16px;">
+            Expédiez un colis ou <span class="serif-italic">devenez partenaire.</span>
+          </h2>
+          <p style="color:var(--text-muted);margin-bottom:24px;">
+            Renseignez votre point de départ et votre destination à Lomé pour envoyer directement votre demande sur le WhatsApp officiel de LivreurPlus Togo.
+          </p>
+          <ul class="compare-list" style="margin-bottom:28px;">
+            <li><span class="icon-check">✓</span><span><strong>Contact direct :</strong> +228 99 50 06 69 (Appel & WhatsApp)</span></li>
+            <li><span class="icon-check">✓</span><span><strong>Réseaux sociaux :</strong> @livreurplus.tg (Instagram) & LivreurPlus (Facebook)</span></li>
+            <li><span class="icon-check">✓</span><span><strong>Souplesse de règlement :</strong> au départ, à la livraison ou par Mobile Money</span></li>
+          </ul>
+          <button class="btn btn-secondary" onclick="openModal('Devenir Partenaire ou Livreur')">Rejoindre le réseau LivreurPlus</button>
+        </div>
+
+        <div class="checkout-widget">
+          <div style="font-size:0.8rem;color:var(--text-muted);margin-bottom:4px;" id="selected-item-label">Formule · Livraison Grand Lomé</div>
+          <div style="font-weight:800;font-size:1.05rem;margin-bottom:14px;">Détails de votre course</div>
+
+          <input type="text" id="pickup-input" class="quick-input" placeholder="Quartier de départ (ex: Tokoin Ramco)" />
+          <input type="text" id="dropoff-input" class="quick-input" placeholder="Quartier de destination (ex: Agoè Assiyéyé)" />
+          <input type="text" id="parcel-input" class="quick-input" placeholder="Type de colis (ex: Sac vêtements, repas, pli)" />
+
+          <div class="pay-option selected" onclick="selectPay(this, 'cod')">
+            <strong>Paiement à la livraison (Cash / Mobile Money)</strong>
+            <div style="font-size:0.84rem;color:var(--text-muted);">Réglé par le destinataire ou au ramassage</div>
+          </div>
+
+          <div class="pay-option" onclick="selectPay(this, 'online')">
+            <strong>Mobile Money immédiat (Mixx by Yas / Moov)</strong>
+            <div style="font-size:0.84rem;color:var(--text-muted);">Transfert rapide avant le départ du coursier</div>
+          </div>
+
+          <button class="btn btn-primary" id="checkout-cta" style="width:100%;margin-top:8px;" onclick="confirmOrder()">
+            Commander · 1 500 FCFA sur WhatsApp
+          </button>
+          <div id="order-status" style="margin-top:12px;font-size:0.86rem;font-weight:600;color:#15803D;"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Circular Payment Arc Section -->
+  <section class="payments-arc-section reveal" id="paiements">
+    <div class="container">
+      <span class="bracket-tag italic-note">[ Encaissement des courses et ventes clients simplifié. ]</span>
+      <h2>Mobile Money et espèces. <span class="serif-italic">Tous vos paiements, sans friction.</span></h2>
+
+      <div class="arc-stage">
+        <div class="orbit-ring" id="orbitRing">
+          <div class="orbit-node" style="--angle: -75deg;">
+            <div class="orbit-node-inner" style="color:#003399;">Mixx</div>
+          </div>
+          <div class="orbit-node" style="--angle: -50deg;">
+            <div class="orbit-node-inner" style="color:#0284C7;">Moov</div>
+          </div>
+          <div class="orbit-node" style="--angle: -25deg;">
+            <div class="orbit-node-inner" style="color:#16A34A;">Cash</div>
+          </div>
+          <div class="orbit-node" style="--angle: 0deg;">
+            <div class="orbit-node-inner active" style="color:#E85D04;">Livreur+</div>
+          </div>
+          <div class="orbit-node" style="--angle: 25deg;">
+            <div class="orbit-node-inner" style="color:#1DC8FF;">Wave</div>
+          </div>
+          <div class="orbit-node" style="--angle: 50deg;">
+            <div class="orbit-node-inner" style="color:#1A1F71;">VISA</div>
+          </div>
+          <div class="orbit-node" style="--angle: 75deg;">
+            <div class="orbit-node-inner" style="color:#CA8A04;">MTN</div>
+          </div>
+          <div class="orbit-node" style="--angle: 100deg;">
+            <div class="orbit-node-inner" style="color:#EB001B;">COD</div>
+          </div>
+        </div>
+
+        <div class="inner-arc-accent"></div>
+
+        <div class="center-pill">
+          <span class="dot-orange"></span>
+          <span id="pillText">Mixx by Yas, Moov Money & Cash à Lomé</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <div class="container">
+    <section class="final-cta reveal">
+      <h2>Votre partenaire de livraison express pour accélérer vos activités à Lomé.</h2>
+      <p style="color:#B5B2AC;max-width:600px;margin:0 auto 32px;font-size:1.05rem;">
+        Commandes clients, colis, documents et partenariats restaurants, boutiques et sites e-commerce au Togo.
+      </p>
+      <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;">
+        <a href="https://wa.me/22899500669" target="_blank" rel="noopener" class="btn btn-primary">Écrire sur WhatsApp (+228 99 50 06 69)</a>
+        <button class="btn btn-secondary" onclick="openModal('Devenir Partenaire ou Livreur')">Devenir partenaire</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- Partner / Rider Modal -->
+  <div class="modal-backdrop" id="expertModal">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <h3 style="font-size:1.3rem;font-weight:800;" id="modalTitle">Devenir partenaire</h3>
+        <button onclick="closeModal()" style="background:none;border:none;font-size:1.4rem;cursor:pointer;">×</button>
+      </div>
+      <p style="color:var(--text-muted);font-size:0.9rem;margin-bottom:18px;">
+        Rejoignez LivreurPlus Togo en tant que restaurant, boutique, site e-commerce ou livreur à Lomé.
+      </p>
+      <form onsubmit="submitExpertForm(event)">
+        <input type="text" id="partner-name" class="modal-field" placeholder="Nom ou enseigne (ex: Boutique Kayi)" required />
+        <input type="tel" id="partner-phone" class="modal-field" placeholder="Téléphone / WhatsApp (ex: +228 90 ...)" required />
+        <select id="partner-type" class="modal-field">
+          <option>Boutique / E-commerce</option>
+          <option>Restaurant / Traiteur</option>
+          <option>Entreprise / Cabinet</option>
+          <option>Candidature Livreur (Moto)</option>
+        </select>
+        <textarea id="partner-msg" class="modal-field" rows="3" placeholder="Quartier à Lomé et volume estimé de livraisons..." required></textarea>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Envoyer sur WhatsApp (+228 99 50 06 69)</button>
+      </form>
+      <div id="expert-confirmation" style="margin-top:12px;font-size:0.88rem;font-weight:600;color:#15803D;"></div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="#" class="logo" style="margin-bottom:12px;">Livreur<span>+</span> TOGO</a>
+          <p style="margin-bottom:12px;">Service de livraison express et de courses à Lomé, au Togo.</p>
+          <p style="font-size:0.84rem;">Tél / WhatsApp : <strong>+228 99 50 06 69</strong></p>
+        </div>
+        <div class="footer-col">
+          <h4>Services</h4>
+          <a href="#services">Courses express Lomé</a>
+          <a href="#services">Partenaires e-commerce</a>
+          <a href="#expertises">Livraison restaurants & plis</a>
+        </div>
+        <div class="footer-col">
+          <h4>Réseaux Sociaux</h4>
+          <a href="https://instagram.com/livreurplus.tg" target="_blank" rel="noopener">Instagram : @livreurplus.tg</a>
+          <a href="https://facebook.com" target="_blank" rel="noopener">Facebook : LivreurPlus</a>
+          <a href="https://wa.me/22899500669" target="_blank" rel="noopener">WhatsApp Direct</a>
+        </div>
+        <div class="footer-col">
+          <h4>Règlements</h4>
+          <a href="#paiements">Mixx by Yas & Moov Money</a>
+          <a href="#commander">Paiement à la livraison</a>
+        </div>
+      </div>
+      <div style="border-top:1px solid var(--border-light);padding-top:24px;font-size:0.85rem;">
+        © 2026 LivreurPlus Togo (Livreur+ TOGO) — Lomé, Togo. Tous droits réservés.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // 0. Disparition fluide de la première page (splash screen) après le passage de la moto
+    window.addEventListener('load', () => {
+      const boot = document.getElementById('livreurplus-boot');
+      if (boot) {
+        setTimeout(() => {
+          boot.classList.add('hide');
+          setTimeout(() => boot.remove(), 700);
+        }, 1850);
+      }
+    });
+
+    // 1. Animation lettre par lettre sur "en express."
+    const phraseEl = document.getElementById('animated-phrase');
+    const text = phraseEl.textContent;
+    phraseEl.textContent = '';
+    [...text].forEach((char, i) => {
+      const span = document.createElement('span');
+      span.textContent = char === ' ' ? '\u00A0' : char;
+      span.className = 'char-anim';
+      span.style.animationDelay = `${1.9 + i * 0.055}s`;
+      phraseEl.appendChild(span);
+    });
+
+    // 2. Onglets interactifs téléphone
+    const tabs = document.querySelectorAll('.phone-tab');
+    const screens = document.querySelectorAll('.screen-view');
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => t.classList.remove('active'));
+        screens.forEach(s => s.classList.remove('active'));
+        tab.classList.add('active');
+        const target = document.getElementById('screen-' + tab.dataset.screen);
+        if (target) target.classList.add('active');
+      });
+    });
+
+    // 3. Filtres formules
+    function filterItems(category, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.item-card').forEach(card => {
+        if (category === 'all' || card.dataset.category === category) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
+
+    // 4. Sélection formule & redirection WhatsApp
+    let currentItemName = 'Livraison Grand Lomé';
+    let currentItemPrice = 1500;
+    let currentPayMode = 'cod';
+
+    function formatFcfa(num) {
+      return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' FCFA';
+    }
+
+    function updateCheckoutCta() {
+      const cta = document.getElementById('checkout-cta');
+      cta.textContent = `Commander · ${formatFcfa(currentItemPrice)} sur WhatsApp`;
+      document.getElementById('selected-item-label').textContent = `Formule · ${currentItemName}`;
+    }
+
+    function addToCheckout(name, price) {
+      currentItemName = name;
+      currentItemPrice = price;
+      updateCheckoutCta();
+      document.getElementById('order-status').textContent = '';
+      document.getElementById('commander').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function selectPay(el, mode) {
+      document.querySelectorAll('.pay-option').forEach(opt => opt.classList.remove('selected'));
+      el.classList.add('selected');
+      currentPayMode = mode;
+      updateCheckoutCta();
+    }
+
+    function confirmOrder() {
+      const pickup = document.getElementById('pickup-input').value.trim() || 'À préciser';
+      const dropoff = document.getElementById('dropoff-input').value.trim() || 'À préciser';
+      const parcel = document.getElementById('parcel-input').value.trim() || 'Colis standard';
+      const payLabel = currentPayMode === 'cod' ? 'Paiement à la livraison' : 'Mobile Money';
+
+      const msg = `Bonjour LivreurPlus Togo, je souhaite commander une course :\n• Formule : ${currentItemName} (${formatFcfa(currentItemPrice)})\n• Départ : ${pickup}\n• Destination : ${dropoff}\n• Colis : ${parcel}\n• Règlement : ${payLabel}`;
+      const waUrl = `https://wa.me/22899500669?text=${encodeURIComponent(msg)}`;
+
+      document.getElementById('order-status').textContent =
+        `✓ Course prête ! Redirection vers WhatsApp (+228 99 50 06 69)...`;
+      window.open(waUrl, '_blank');
+    }
+
+    // 5. Modal partenaire / livreur
+    function openModal(title) {
+      document.getElementById('modalTitle').textContent = title || 'Devenir partenaire';
+      document.getElementById('expert-confirmation').textContent = '';
+      document.getElementById('expertModal').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('expertModal').classList.remove('open');
+    }
+
+    function submitExpertForm(e) {
+      e.preventDefault();
+      const name = document.getElementById('partner-name').value.trim();
+      const phone = document.getElementById('partner-phone').value.trim();
+      const type = document.getElementById('partner-type').value;
+      const details = document.getElementById('partner-msg').value.trim();
+
+      const msg = `Bonjour LivreurPlus Togo, demande de partenariat :\n• Nom / Enseigne : ${name}\n• Contact : ${phone}\n• Profil : ${type}\n• Détails : ${details}`;
+      const waUrl = `https://wa.me/22899500669?text=${encodeURIComponent(msg)}`;
+
+      document.getElementById('expert-confirmation').textContent =
+        '✓ Demande prête ! Ouverture de WhatsApp (+228 99 50 06 69)...';
+      window.open(waUrl, '_blank');
+    }
+
+    // 6. Nœuds de l'arc circulaire des paiements
+    const arcNodes = document.querySelectorAll('.orbit-node-inner');
+    const pillText = document.getElementById('pillText');
+    arcNodes.forEach(node => {
+      node.addEventListener('click', () => {
+        arcNodes.forEach(n => n.classList.remove('active'));
+        node.classList.add('active');
+        pillText.textContent = `${node.textContent.trim()} accepté · Règlement simple à Lomé`;
+      });
+    });
+
+    // 7. Scroll Reveal + Compteurs
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          entry.target.querySelectorAll('.counter').forEach(counter => {
+            if (counter.dataset.animated) return;
+            counter.dataset.animated = 'true';
+            const target = +counter.dataset.target;
+            const duration = 1400;
+            const start = performance.now();
+
+            function update(now) {
+              const progress = Math.min((now - start) / duration, 1);
+              const eased = 1 - Math.pow(1 - progress, 3);
+              const current = Math.floor(eased * target);
+              counter.textContent = current.toLocaleString('fr-FR');
+              if (progress < 1) requestAnimationFrame(update);
+              else counter.textContent = target.toLocaleString('fr-FR');
+            }
+            requestAnimationFrame(update);
+          });
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
