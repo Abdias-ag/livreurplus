@@ -1,0 +1,2425 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LivreurPlus Togo — Console d'Administration</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: #FDF8F3;
+      --bg-sand: #F6EDE4;
+      --bg-card: #FFFFFF;
+      --bg-dark: #141413;
+      --text-dark: #141413;
+      --text-muted: #5C5852;
+      --accent-orange: #E85D04;
+      --accent-orange-hover: #D05000;
+      --accent-soft: #FFE8D6;
+      --green: #16A34A;
+      --green-soft: #DCFCE7;
+      --red: #DC2626;
+      --red-soft: #FEE2E2;
+      --amber: #D97706;
+      --amber-soft: #FEF3C7;
+      --blue: #2563EB;
+      --blue-soft: #DBEAFE;
+      --border: rgba(20, 20, 19, 0.09);
+      --shadow-sm: 0 4px 18px rgba(20, 20, 19, 0.04);
+      --shadow-lg: 0 20px 50px rgba(20, 20, 19, 0.14);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-pill: 999px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg-cream);
+      color: var(--text-dark);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .serif-italic {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-style: italic;
+      font-weight: 400;
+      color: var(--accent-orange);
+    }
+
+    /* Buttons & Inputs */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 10px 16px;
+      border-radius: var(--radius-pill);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background: var(--text-dark); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--accent-orange); }
+    .btn-orange { background: var(--accent-orange); color: #fff; }
+    .btn-orange:hover:not(:disabled) { background: var(--accent-orange-hover); }
+    .btn-secondary { background: #fff; color: var(--text-dark); border-color: var(--border); }
+    .btn-secondary:hover:not(:disabled) { border-color: var(--text-dark); }
+    .btn-danger { background: var(--red-soft); color: var(--red); border-color: rgba(220,38,38,0.2); }
+    .btn-danger:hover:not(:disabled) { background: var(--red); color: #fff; }
+    .btn-sm { padding: 6px 12px; font-size: 0.78rem; }
+
+    .input, .select, .textarea {
+      width: 100%;
+      padding: 10px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-family: inherit;
+      font-size: 0.88rem;
+      color: var(--text-dark);
+    }
+    .input:focus, .select:focus, .textarea:focus {
+      outline: none;
+      border-color: var(--accent-orange);
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 0.73rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .badge-orange { background: var(--accent-soft); color: var(--accent-orange); }
+    .badge-green { background: var(--green-soft); color: var(--green); }
+    .badge-red { background: var(--red-soft); color: var(--red); }
+    .badge-amber { background: var(--amber-soft); color: var(--amber); }
+    .badge-blue { background: var(--blue-soft); color: var(--blue); }
+    .badge-neutral { background: rgba(20,20,19,0.07); color: var(--text-muted); }
+
+    /* Auth Gate */
+    .auth-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: radial-gradient(circle at 50% 20%, rgba(232,93,4,0.12), transparent 60%), var(--bg-cream);
+    }
+    .auth-card {
+      width: 100%;
+      max-width: 440px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 32px;
+      box-shadow: var(--shadow-lg);
+    }
+    .logo {
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      color: var(--text-dark);
+      text-decoration: none;
+    }
+    .logo span { color: var(--accent-orange); }
+    .demo-banner {
+      background: var(--amber-soft);
+      border: 1px solid rgba(217,119,6,0.25);
+      color: #92400E;
+      font-size: 0.78rem;
+      padding: 10px 12px;
+      border-radius: 12px;
+      margin: 14px 0;
+    }
+
+    /* Admin App Layout */
+    .admin-shell {
+      display: none;
+      min-height: 100vh;
+    }
+    .admin-shell.active {
+      display: grid;
+      grid-template-columns: 268px 1fr;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      background: var(--bg-dark);
+      color: #fff;
+      padding: 22px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      z-index: 50;
+    }
+    .sidebar .logo { color: #fff; display: block; margin-bottom: 6px; padding: 0 10px; }
+    .sidebar-sub { font-size: 0.72rem; color: #9CA3AF; padding: 0 10px 16px; border-bottom: 1px solid rgba(255,255,255,0.08); margin-bottom: 14px; }
+    .nav-group-label {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #9CA3AF;
+      padding: 10px 12px 6px;
+      font-weight: 700;
+    }
+    .nav-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: none;
+      background: transparent;
+      color: #D1D5DB;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.18s ease;
+      margin-bottom: 3px;
+    }
+    .nav-item:hover { background: rgba(255,255,255,0.08); color: #fff; }
+    .nav-item.active { background: var(--accent-orange); color: #fff; }
+    .nav-count {
+      background: rgba(255,255,255,0.16);
+      color: #fff;
+      font-size: 0.7rem;
+      padding: 2px 7px;
+      border-radius: 99px;
+      font-weight: 800;
+    }
+
+    /* Main Content */
+    .main-area {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(253,248,243,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 12px; }
+    .mobile-menu-btn { display: none; }
+    .topbar-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+    .content-wrap {
+      padding: 24px;
+      max-width: 1440px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    /* Cards & Grids */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .kpi-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+    .kpi-label { font-size: 0.78rem; color: var(--text-muted); font-weight: 600; margin-bottom: 6px; }
+    .kpi-val { font-size: 1.45rem; font-weight: 800; letter-spacing: -0.03em; }
+    .kpi-sub { font-size: 0.74rem; color: var(--text-muted); margin-top: 4px; }
+
+    .panel {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 20px;
+    }
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .panel-title { font-size: 1.08rem; font-weight: 800; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+
+    .toolbar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+      align-items: center;
+    }
+    .toolbar .input, .toolbar .select { width: auto; min-width: 170px; }
+
+    /* Tables */
+    .table-wrap { width: 100%; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    th, td {
+      text-align: left;
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    th {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      background: var(--bg-cream);
+      font-weight: 700;
+    }
+    tr:hover td { background: rgba(253,248,243,0.65); }
+
+    /* Simple Bar Charts */
+    .chart-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 12px;
+      height: 170px;
+      padding-top: 20px;
+    }
+    .chart-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      height: 100%;
+      justify-content: flex-end;
+    }
+    .chart-bar {
+      width: 100%;
+      max-width: 38px;
+      background: var(--accent-orange);
+      border-radius: 8px 8px 3px 3px;
+      transition: height 0.4s ease;
+      position: relative;
+    }
+    .chart-bar.dark { background: var(--text-dark); }
+    .chart-val { font-size: 0.7rem; font-weight: 700; color: var(--text-dark); }
+    .chart-lbl { font-size: 0.72rem; color: var(--text-muted); font-weight: 600; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20,20,19,0.55);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: #fff;
+      border-radius: 22px;
+      padding: 24px;
+      width: 100%;
+      max-width: 580px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-lg);
+    }
+    .form-row { margin-bottom: 12px; }
+    .form-row label { display: block; font-size: 0.8rem; font-weight: 700; margin-bottom: 5px; }
+
+    /* Toast */
+    .toast-box {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .toast {
+      background: var(--text-dark);
+      color: #fff;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      border-left: 4px solid var(--accent-orange);
+    }
+
+    .view-section { display: none; }
+    .view-section.active { display: block; }
+
+    @media (max-width: 980px) {
+      .admin-shell.active { grid-template-columns: 1fr; }
+      .sidebar {
+        position: fixed;
+        left: -280px;
+        width: 268px;
+        transition: left 0.25s ease;
+      }
+      .sidebar.open { left: 0; }
+      .mobile-menu-btn { display: inline-flex; }
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+
+
+    /* =========================================================================
+       LIVREURPLUS — INTERFACE COMPACTE, LISIBLE ET SANS MISE À L'ÉCHELLE
+       Surcharge visuelle uniquement : les vues, données et actions JS restent intactes.
+       ========================================================================= */
+    html {
+      width: 100%;
+      min-width: 320px;
+      font-size: 14px;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      scroll-behavior: smooth;
+    }
+    body {
+      width: 100%;
+      min-width: 320px;
+      min-height: 100vh;
+      overflow-x: hidden;
+      font-size: 0.9rem;
+      background: #f5f6f8;
+    }
+    button, input, select, textarea { font: inherit; }
+
+    .admin-shell.active {
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      min-height: 0;
+      grid-template-columns: 248px minmax(0, 1fr);
+      overflow: hidden;
+      background: #f5f6f8;
+    }
+    .sidebar {
+      position: sticky;
+      top: 0;
+      width: 248px;
+      height: 100vh;
+      height: 100dvh;
+      padding: 20px 14px 14px;
+      overflow-x: hidden;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      scrollbar-width: thin;
+      scrollbar-color: #555 #171717;
+    }
+    .sidebar .logo { font-size: 1.28rem; }
+    .nav-group-label { padding-top: 13px; font-size: .64rem; }
+    .nav-item { padding: 9px 10px; font-size: .8rem; border-radius: 9px; }
+
+    .main-area {
+      min-width: 0;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+    }
+    .topbar {
+      flex: 0 0 auto;
+      min-height: 66px;
+      padding: 11px 22px;
+      background: rgba(255,255,255,.94);
+      border-bottom: 1px solid #e8eaee;
+      box-shadow: 0 2px 8px rgba(20,25,35,.025);
+    }
+    .content-wrap {
+      flex: 1 1 auto;
+      min-height: 0;
+      width: 100%;
+      max-width: none;
+      margin: 0;
+      padding: 20px 22px 28px;
+      overflow-x: hidden;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      scrollbar-width: thin;
+      scrollbar-color: #c7cbd2 transparent;
+    }
+    .content-wrap::-webkit-scrollbar, .sidebar::-webkit-scrollbar { width: 7px; }
+    .content-wrap::-webkit-scrollbar-thumb { background: #c7cbd2; border-radius: 20px; }
+    .content-wrap::-webkit-scrollbar-track, .sidebar::-webkit-scrollbar-track { background: transparent; }
+
+    .kpi-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .kpi-card {
+      min-width: 0;
+      padding: 13px 15px;
+      border: 1px solid #e9ebef;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(24,32,44,.035);
+      transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+    }
+    .kpi-card:hover {
+      border-color: #f3c4a5;
+      box-shadow: 0 5px 16px rgba(24,32,44,.07);
+      transform: translateY(-1px);
+    }
+    .kpi-label { font-size: .72rem; line-height: 1.4; margin-bottom: 5px; }
+    .kpi-val { font-size: 1.28rem; line-height: 1.3; overflow-wrap: anywhere; }
+    .kpi-sub { font-size: .68rem; line-height: 1.45; margin-top: 4px; }
+
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .panel {
+      min-width: 0;
+      padding: 16px;
+      margin-bottom: 14px;
+      border: 1px solid #e9ebef;
+      border-radius: 13px;
+      box-shadow: 0 2px 8px rgba(24,32,44,.035);
+    }
+    .panel-header { margin-bottom: 12px; }
+    .panel-title { font-size: .94rem; letter-spacing: -.015em; }
+
+    .chart-bars {
+      height: 150px;
+      gap: 9px;
+      padding: 12px 4px 0;
+      border-bottom: 1px solid #edf0f3;
+      background: repeating-linear-gradient(to bottom, transparent 0, transparent 36px, #f0f2f5 37px, transparent 38px);
+    }
+    .chart-col { gap: 5px; min-width: 0; }
+    .chart-bar {
+      max-width: 30px;
+      min-height: 4px;
+      border-radius: 5px 5px 2px 2px;
+      background: #ed762e;
+    }
+    .chart-bar.dark { background: #343b46; }
+    .chart-val { font-size: .66rem; color: #525b68; }
+    .chart-lbl { font-size: .66rem; color: #7b8491; }
+
+    .table-wrap { border-radius: 9px; }
+    table { font-size: .78rem; }
+    th, td { padding: 9px 10px; }
+    th { font-size: .66rem; }
+    .btn { font-size: .78rem; }
+    .btn-sm { padding: 6px 10px; font-size: .72rem; }
+    .input, .select, .textarea { font-size: .82rem; padding: 9px 11px; }
+
+    @media (min-width: 981px) {
+      .admin-shell.active { grid-template-columns: 248px minmax(0, 1fr); }
+      .sidebar { position: sticky; }
+    }
+    @media (max-width: 1200px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .content-wrap { padding: 18px; }
+    }
+    @media (max-width: 980px) {
+      .admin-shell.active {
+        display: block;
+        height: 100vh;
+        height: 100dvh;
+      }
+      .sidebar {
+        position: fixed;
+        inset: 0 auto 0 0;
+        left: -270px;
+        width: 250px;
+        height: 100vh;
+        height: 100dvh;
+        transition: left .24s ease;
+      }
+      .sidebar.open { left: 0; }
+      .main-area { width: 100%; height: 100vh; height: 100dvh; }
+      .topbar { padding: 10px 14px; }
+      .content-wrap { padding: 14px; }
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .topbar-right { gap: 6px; }
+    }
+    @media (max-width: 560px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .kpi-card { padding: 11px; }
+      .kpi-val { font-size: 1.08rem; }
+      .topbar { align-items: flex-start; }
+      .topbar-right { width: 100%; }
+      .topbar-right .badge { display: none; }
+      .panel { padding: 13px; }
+      .chart-bars { gap: 5px; }
+      .chart-lbl { font-size: .6rem; }
+      .auth-card { padding: 23px; }
+    }
+
+    /* Sidebar en 3 zones : en-tête fixe, navigation défilante, profil fixe */
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 0;
+      padding: 18px 12px 12px;
+      overflow: hidden;
+      overscroll-behavior: none;
+    }
+    .sidebar-brand {
+      flex: 0 0 auto;
+      padding: 2px 4px 14px;
+      border-bottom: 1px solid rgba(255,255,255,.10);
+    }
+    .sidebar-brand .logo { margin-bottom: 5px; padding: 0 8px; }
+    .sidebar-brand .sidebar-sub {
+      margin: 0;
+      padding: 0 8px 2px;
+      border: 0;
+      line-height: 1.4;
+    }
+    .sidebar-nav {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-x: hidden;
+      overflow-y: auto;
+      padding: 8px 2px 12px;
+      overscroll-behavior: contain;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255,255,255,.28) transparent;
+    }
+    .sidebar-nav::-webkit-scrollbar { width: 5px; }
+    .sidebar-nav::-webkit-scrollbar-track { background: transparent; margin: 5px 0; }
+    .sidebar-nav::-webkit-scrollbar-thumb {
+      background: rgba(255,255,255,.24);
+      border-radius: 20px;
+      border: 1px solid rgba(20,20,19,.35);
+    }
+    .sidebar-nav::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,.42); }
+    .sidebar-footer {
+      flex: 0 0 auto;
+      margin-top: auto;
+      padding: 13px 7px 3px;
+      border-top: 1px solid rgba(255,255,255,.12);
+      background: var(--bg-dark);
+    }
+    .sidebar-footer #sidebarUserName { line-height: 1.4; }
+    .sidebar-footer #sidebarUserRole { margin: 3px 0 11px !important; }
+    .sidebar-footer .btn { min-height: 34px; }
+    @media (max-width: 980px) {
+      .sidebar { overflow: hidden; }
+      .sidebar-nav { min-height: 0; }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- ÉCRAN DE CONNEXION + MFA -->
+  <div id="authScreen" class="auth-screen">
+    <div class="auth-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <span class="logo">Livreur<span>+</span> TOGO</span>
+        <span class="badge badge-orange">Admin Sécurisé</span>
+      </div>
+      <h1 style="font-size:1.45rem;font-weight:800;margin-top:14px;">Connexion <span class="serif-italic">opérations</span></h1>
+      <p style="font-size:0.85rem;color:var(--text-muted);margin-top:4px;">Accès réservé au personnel habilité de LivreurPlus Togo.</p>
+
+      <div class="demo-banner">
+        <strong>[MODE DÉMO FRONTEND]</strong> Données locales simulées. En production, l'authentification, le MFA, le RBAC et les paiements doivent être vérifiés côté serveur.<br>
+        Identifiants test : <code>admin@livreurplus.tg</code> / <code>Lome2026!</code> · Code MFA : <code>123456</code>
+      </div>
+
+      <form id="loginForm" onsubmit="handleLogin(event)">
+        <div class="form-row">
+          <label>Email professionnel</label>
+          <input type="email" id="loginEmail" class="input" value="admin@livreurplus.tg" required />
+        </div>
+        <div class="form-row">
+          <label>Mot de passe</label>
+          <input type="password" id="loginPassword" class="input" value="Lome2026!" required />
+        </div>
+        <div class="form-row">
+          <label>Code MFA (6 chiffres)</label>
+          <input type="text" id="loginMfa" class="input" maxlength="6" value="123456" placeholder="123456" required />
+        </div>
+        <div class="form-row">
+          <label>Profil de démonstration (RBAC)</label>
+          <select id="loginRoleOverride" class="select">
+            <option value="super_admin">Super administrateur (Accès complet)</option>
+            <option value="ops_admin">Administrateur opérationnel</option>
+            <option value="finance_manager">Responsable financier</option>
+            <option value="support_agent">Support client</option>
+            <option value="fleet_manager">Gestionnaire des livreurs</option>
+          </select>
+        </div>
+        <div id="loginError" style="color:var(--red);font-size:0.82rem;font-weight:600;margin-bottom:10px;"></div>
+        <button type="submit" id="loginBtn" class="btn btn-orange" style="width:100%;">Vérifier MFA & Ouvrir le tableau de bord</button>
+      </form>
+      <div style="margin-top:14px;text-align:center;">
+        <a href="index.html" style="font-size:0.82rem;color:var(--text-muted);text-decoration:none;">← Retour au site public LivreurPlus Togo</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONSOLE D'ADMINISTRATION -->
+  <div id="adminShell" class="admin-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <a href="index.html" class="logo">Livreur<span>+</span> TOGO</a>
+        <div class="sidebar-sub">Centre de contrôle · Lomé</div>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Navigation principale">
+        <div class="nav-group-label">Opérations</div>
+        <button class="nav-item active" data-view="dashboard" onclick="switchView('dashboard', this)">
+          <span>Tableau de bord</span>
+        </button>
+        <button class="nav-item" data-view="orders" onclick="switchView('orders', this)">
+          <span>Commandes</span>
+          <span class="nav-count" id="navOrderCount">0</span>
+        </button>
+        <button class="nav-item" data-view="riders" onclick="switchView('riders', this)">
+          <span>Livreurs</span>
+          <span class="nav-count" id="navRiderCount">0</span>
+        </button>
+        <button class="nav-item" data-view="clients" onclick="switchView('clients', this)">
+          <span>Clients</span>
+        </button>
+
+        <div class="nav-group-label">Finance & Offres</div>
+        <button class="nav-item" data-view="finance" onclick="switchView('finance', this)">
+          <span>Paiements & Finances</span>
+        </button>
+        <button class="nav-item" data-view="pricing" onclick="switchView('pricing', this)">
+          <span>Tarifs & Services</span>
+        </button>
+        <button class="nav-item" data-view="reports" onclick="switchView('reports', this)">
+          <span>Rapports & Exports</span>
+        </button>
+
+        <div class="nav-group-label">Qualité & Sécurité</div>
+        <button class="nav-item" data-view="tickets" onclick="switchView('tickets', this)">
+          <span>Réclamations & Incidents</span>
+          <span class="nav-count" id="navTicketCount">0</span>
+        </button>
+        <button class="nav-item" data-view="notifications" onclick="switchView('notifications', this)">
+          <span>Notifications</span>
+        </button>
+        <button class="nav-item" data-view="alerts" onclick="switchView('alerts', this)">
+          <span>Alertes & Surveillance</span>
+          <span class="nav-count" id="navAlertCount">0</span>
+        </button>
+        <button class="nav-item" data-view="admins" onclick="switchView('admins', this)">
+          <span>Admins & RBAC</span>
+        </button>
+        <button class="nav-item" data-view="audit" onclick="switchView('audit', this)">
+          <span>Journal d'audit</span>
+        </button>
+        <button class="nav-item" data-view="backups" onclick="switchView('backups', this)">
+          <span>Sauvegardes & PRA</span>
+        </button>
+        <button class="nav-item" data-view="settings" onclick="switchView('settings', this)">
+          <span>Paramètres généraux</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div style="font-size:0.78rem;color:#E5E7EB;font-weight:700;" id="sidebarUserName">—</div>
+        <div style="font-size:0.72rem;color:#FB923C;margin-bottom:10px;" id="sidebarUserRole">—</div>
+        <button class="btn btn-secondary btn-sm" style="width:100%;" onclick="logout('Déconnexion manuelle')">Se déconnecter</button>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="btn btn-secondary btn-sm mobile-menu-btn" onclick="toggleSidebar()">☰ Menu</button>
+          <div>
+            <strong id="pageTitle" style="font-size:1.05rem;">Tableau de bord principal</strong>
+            <div style="font-size:0.75rem;color:var(--text-muted);">[DÉMO] Expiration auto inactivité : <span id="sessionTimer">15:00</span></div>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <span class="badge badge-orange" id="topbarRoleBadge">Rôle</span>
+          <button class="btn btn-secondary btn-sm" onclick="switchView('alerts')">Alertes (<span id="topAlertNum">0</span>)</button>
+          <button class="btn btn-orange btn-sm" data-perm="orders.create" onclick="openNewOrderModal()">+ Nouvelle commande</button>
+        </div>
+      </header>
+
+      <main class="content-wrap">
+
+        <!-- 1. TABLEAU DE BORD PRINCIPAL -->
+        <section id="view-dashboard" class="view-section active">
+          <div class="kpi-grid" id="dashboardKpis"></div>
+
+          <div class="grid-2">
+            <div class="panel">
+              <div class="panel-header">
+                <h2 class="panel-title">Évolution des commandes (7 derniers jours)</h2>
+                <span class="badge badge-neutral">Données temps réel</span>
+              </div>
+              <div class="chart-bars" id="chartOrders"></div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <h2 class="panel-title">Revenus & Commissions (k FCFA)</h2>
+                <span class="badge badge-orange">CA vs Commission</span>
+              </div>
+              <div class="chart-bars" id="chartRevenue"></div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="panel">
+              <div class="panel-header">
+                <h2 class="panel-title">Performance des livreurs</h2>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr><th>Livreur</th><th>Zone</th><th>Livrées</th><th>Note</th><th>Statut</th></tr>
+                  </thead>
+                  <tbody id="dashRidersTable"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <h2 class="panel-title">Alertes critiques & Réclamations urgentes</h2>
+                <button class="btn btn-secondary btn-sm" onclick="switchView('alerts')">Tout voir</button>
+              </div>
+              <div id="dashAlertsList"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. GESTION DES COMMANDES -->
+        <section id="view-orders" class="view-section">
+          <div class="panel">
+            <div class="panel-header">
+              <h2 class="panel-title">Gestion opérationnelle des commandes</h2>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="btn btn-secondary btn-sm" data-perm="orders.export" onclick="exportOrdersCsv()">Exporter CSV</button>
+                <button class="btn btn-orange btn-sm" data-perm="orders.create" onclick="openNewOrderModal()">+ Créer commande</button>
+              </div>
+            </div>
+
+            <div class="toolbar">
+              <input type="text" id="orderSearch" class="input" placeholder="Réf (ex: LP-2026-001) ou client..." oninput="renderOrders()" />
+              <input type="date" id="orderDateFilter" class="input" onchange="renderOrders()" />
+              <select id="orderStatusFilter" class="select" onchange="renderOrders()">
+                <option value="">Tous les statuts</option>
+                <option value="pending">En attente</option>
+                <option value="accepted">Acceptée</option>
+                <option value="in_transit">En cours</option>
+                <option value="delivered">Terminée</option>
+                <option value="cancelled">Annulée</option>
+              </select>
+              <select id="orderServiceFilter" class="select" onchange="renderOrders()">
+                <option value="">Tous les services</option>
+                <option value="Express Quartier">Express Quartier</option>
+                <option value="Grand Lomé">Grand Lomé</option>
+                <option value="Restauration">Restauration</option>
+                <option value="Pli Urgent">Pli Urgent</option>
+              </select>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Référence</th>
+                    <th>Client</th>
+                    <th>Trajet (Départ → Destination)</th>
+                    <th>Service & Colis</th>
+                    <th>Prix & Paiement</th>
+                    <th>Livreur</th>
+                    <th>Statut</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="ordersTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. GESTION DES LIVREURS -->
+        <section id="view-riders" class="view-section">
+          <div class="panel">
+            <div class="panel-header">
+              <h2 class="panel-title">Flotte des livreurs — Grand Lomé</h2>
+              <button class="btn btn-orange btn-sm" data-perm="riders.manage" onclick="openAddRiderModal()">+ Ajouter un livreur</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>ID / Nom</th>
+                    <th>Téléphone & Zone</th>
+                    <th>Documents & KYC</th>
+                    <th>Disponibilité</th>
+                    <th>Courses / Note</th>
+                    <th>Revenus dus</th>
+                    <th>Compte</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="ridersTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. GESTION DES CLIENTS -->
+        <section id="view-clients" class="view-section">
+          <div class="panel">
+            <div class="panel-header">
+              <h2 class="panel-title">Répertoire des clients & partenaires</h2>
+              <span class="badge badge-neutral">Données sensibles masquées</span>
+            </div>
+            <div class="toolbar">
+              <input type="text" id="clientSearch" class="input" placeholder="Nom, téléphone ou quartier..." oninput="renderClients()" />
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Client</th>
+                    <th>Téléphone</th>
+                    <th>Quartier</th>
+                    <th>Commandes</th>
+                    <th>Total payé</th>
+                    <th>Réclamations / Signalements</th>
+                    <th>Statut</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="clientsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. PAIEMENTS & FINANCES -->
+        <section id="view-finance" class="view-section">
+          <div class="kpi-grid" id="financeKpis"></div>
+          <div class="panel">
+            <div class="panel-header">
+              <h2 class="panel-title">Transactions, Rapprochements & Remboursements</h2>
+              <span class="badge badge-blue">Validation webhook serveur requise</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Réf. Transaction</th>
+                    <th>Commande</th>
+                    <th>Canal</th>
+                    <th>Montant</th>
+                    <th>Commission</th>
+                    <th>Part Livreur</th>
+                    <th>Statut</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="financeTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. TARIFS & SERVICES -->
+        <section id="view-pricing" class="view-section">
+          <div class="grid-2">
+            <div class="panel">
+              <div class="panel-header">
+                <h2 class="panel-title">Services, Zones & Tarifs actifs</h2>
+                <button class="btn btn-orange btn-sm" data-perm="pricing.manage" onclick="openNewServiceModal()">+ Nouveau service</button>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr><th>Service</th><th>Zone</th><th>Tarif</th><th>Commission</th><th>État</th><th>Action</th></tr>
+                  </thead>
+                  <tbody id="servicesTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <h2 class="panel-title">Historique des modifications tarifaires</h2>
+                <span class="badge badge-neutral">Non rétroactif</span>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr><th>Date</th><th>Service</th><th>Ancien → Nouveau</th><th>Responsable</th></tr>
+                  </thead>
+                  <tbody id="pricingHistoryBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. RÉCLAMATIONS & INCIDENTS -->
+        <section id="view-tickets" class="view-section">
+          <div class="panel">
+            <div class="panel-header">
+              <h2 class="panel-title">Centre de réclamations & incidents</h2>
+              <button class="btn btn-orange btn-sm" data-perm="tickets.manage" onclick="openNewTicketModal()">+ Ouvrir un dossier</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Dossier</th>
+                    <th>Commande</th>
+                    <th>Client / Livreur</th>
+                    <th>Priorité</th>
+                    <th>Responsable</th>
+                    <th>Statut</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="ticketsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 8. NOTIFICATIONS -->
+        <section id="view-notifications" class="view-section">
+          <div class="panel">
+            <div class="panel-header">
+              <h2 class="panel-title">Journal des notifications (Clients, Livreurs, Admins)</h2>
+              <button class="btn btn-orange btn-sm" data-perm="notifications.send" onclick="openSendNotifModal()">Envoyer une notification</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Date</th><th>Destinataire</th><th>Type</th><th>Message</th><th>Canal</th><th>Statut</th></tr>
+                </thead>
+                <tbody id="notificationsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 9. ALERTES & SURVEILLANCE -->
+        <section id="view-alerts" class="view-section">
+          <div class="panel">
+            <div class="panel-header">
+              <h2 class="panel-title">Centre d'alertes sécurité & opérations</h2>
+              <select id="alertFilter" class="select" style="width:auto;" onchange="renderAlerts()">
+                <option value="">Toutes les alertes</option>
+                <option value="open">Non traitées</option>
+                <option value="resolved">Traitées</option>
+              </select>
+            </div>
+            <div id="alertsContainer"></div>
+          </div>
+        </section>
+
+        <!-- 10. ADMINISTRATEURS & RBAC -->
+        <section id="view-admins" class="view-section">
+          <div class="panel">
+            <div class="panel-header">
+              <h2 class="panel-title">Administrateurs, Rôles & Sessions (RBAC)</h2>
+              <button class="btn btn-orange btn-sm" data-perm="admins.manage" onclick="openNewAdminModal()">+ Créer un administrateur</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Nom</th><th>Email</th><th>Rôle</th><th>MFA</th><th>Compte</th><th>Actions</th></tr>
+                </thead>
+                <tbody id="adminsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 11. JOURNAL D'AUDIT -->
+        <section id="view-audit" class="view-section">
+          <div class="panel">
+            <div class="panel-header">
+              <h2 class="panel-title">Journal d'audit immuable (Traçabilité)</h2>
+              <span class="badge badge-red">Lecture seule · Non modifiable</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Horodatage</th><th>Acteur</th><th>Action</th><th>Objet</th><th>Ancienne → Nouvelle valeur</th><th>Détails techniques</th></tr>
+                </thead>
+                <tbody id="auditTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 12. SAUVEGARDES & PRA -->
+        <section id="view-backups" class="view-section">
+          <div class="kpi-grid">
+            <div class="kpi-card"><div class="kpi-label">Objectif RPO (Perte max)</div><div class="kpi-val">15 min</div><div class="kpi-sub">Réplication incrémentale</div></div>
+            <div class="kpi-card"><div class="kpi-label">Objectif RTO (Restauration max)</div><div class="kpi-val">60 min</div><div class="kpi-sub">Procédure PRA documentée</div></div>
+            <div class="kpi-card"><div class="kpi-label">Chiffrement</div><div class="kpi-val">AES-256</div><div class="kpi-sub">Stockage isolé hors base</div></div>
+            <div class="kpi-card"><div class="kpi-label">Dernier test restauration</div><div class="kpi-val" style="color:var(--green);">Validé</div><div class="kpi-sub" id="lastRestoreDate">05/12/2026</div></div>
+          </div>
+          <div class="panel">
+            <div class="panel-header">
+              <h2 class="panel-title">Historique & Vérification des sauvegardes</h2>
+              <div style="display:flex;gap:8px;">
+                <button class="btn btn-secondary btn-sm" data-perm="backups.manage" onclick="simulateRestoreTest()">Tester une restauration</button>
+                <button class="btn btn-orange btn-sm" data-perm="backups.manage" onclick="triggerBackup()">Lancer sauvegarde manuelle</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>ID Sauvegarde</th><th>Date</th><th>Périmètre</th><th>Taille</th><th>Intégrité</th><th>Test restauration</th></tr>
+                </thead>
+                <tbody id="backupsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 13. PARAMÈTRES GÉNÉRAUX -->
+        <section id="view-settings" class="view-section">
+          <div class="panel">
+            <div class="panel-header">
+              <h2 class="panel-title">Paramètres généraux de LivreurPlus Togo</h2>
+            </div>
+            <form id="settingsForm" onsubmit="saveSettings(event)" class="grid-2">
+              <div class="form-row"><label>Nom de la plateforme</label><input id="setPlatformName" class="input" /></div>
+              <div class="form-row"><label>Numéro WhatsApp officiel</label><input id="setWhatsapp" class="input" /></div>
+              <div class="form-row"><label>Email de contact</label><input id="setEmail" class="input" /></div>
+              <div class="form-row"><label>Adresse de l'entreprise</label><input id="setAddress" class="input" /></div>
+              <div class="form-row"><label>Horaires de fonctionnement</label><input id="setHours" class="input" /></div>
+              <div class="form-row"><label>Expiration session inactivité (min)</label><input id="setSessionTimeout" type="number" min="5" max="120" class="input" /></div>
+              <div class="form-row" style="grid-column:1/-1;"><label>Zones de livraison actives (Grand Lomé)</label><input id="setZones" class="input" /></div>
+              <div class="form-row" style="grid-column:1/-1;"><label>Modes de paiement activés</label><input id="setPayments" class="input" /></div>
+              <div style="grid-column:1/-1;">
+                <button type="submit" class="btn btn-orange" data-perm="settings.manage">Enregistrer & Journaliser les paramètres</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- 14. RAPPORTS & EXPORTS -->
+        <section id="view-reports" class="view-section">
+          <div class="panel">
+            <div class="panel-header">
+              <h2 class="panel-title">Centre de rapports & exportations CSV</h2>
+              <span class="badge badge-neutral">Filtré selon vos permissions RBAC</span>
+            </div>
+            <div class="grid-3" id="reportsCards"></div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- MODALE DYNAMIQUE -->
+  <div id="adminModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <h3 id="modalTitle" style="font-size:1.15rem;font-weight:800;">Action</h3>
+        <button onclick="closeAdminModal()" style="background:none;border:none;font-size:1.5rem;cursor:pointer;">×</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <div id="toastBox" class="toast-box"></div>
+
+  <script>
+    /* =========================================================================
+       1. CONFIGURATION RBAC & SÉCURITÉ FRONTEND
+       (En production : toutes ces vérifications doivent être dupliquées côté API)
+       ========================================================================= */
+    const ROLES = {
+      super_admin: {
+        label: 'Super administrateur',
+        perms: ['*']
+      },
+      ops_admin: {
+        label: 'Administrateur opérationnel',
+        perms: ['orders.create', 'orders.manage', 'orders.cancel', 'orders.export', 'riders.manage', 'clients.manage', 'tickets.manage', 'notifications.send', 'alerts.manage']
+      },
+      finance_manager: {
+        label: 'Responsable financier',
+        perms: ['finance.manage', 'finance.refund', 'pricing.manage', 'orders.export', 'reports.finance']
+      },
+      support_agent: {
+        label: 'Support client',
+        perms: ['tickets.manage', 'notifications.send']
+      },
+      fleet_manager: {
+        label: 'Gestionnaire des livreurs',
+        perms: ['riders.manage', 'orders.assign', 'notifications.send']
+      }
+    };
+
+    const VALID_TRANSITIONS = {
+      pending: ['accepted', 'cancelled'],
+      accepted: ['in_transit', 'cancelled'],
+      in_transit: ['delivered', 'cancelled'],
+      delivered: [],
+      cancelled: []
+    };
+
+    const STATUS_LABELS = {
+      pending: ['En attente', 'badge-amber'],
+      accepted: ['Acceptée', 'badge-blue'],
+      in_transit: ['En cours', 'badge-orange'],
+      delivered: ['Terminée', 'badge-green'],
+      cancelled: ['Annulée', 'badge-red']
+    };
+
+    /* =========================================================================
+       2. ÉTAT EN MÉMOIRE (JEUX D'ESSAI [DÉMO] REMPLAÇABLES PAR APPELS API)
+       ========================================================================= */
+    const state = {
+      currentUser: null,
+      failedAttempts: 0,
+      lockedUntil: 0,
+      inactivitySeconds: 900,
+      settings: {
+        platformName: 'LivreurPlus Togo (Livreur+ TOGO)',
+        whatsapp: '+228 99 50 06 69',
+        email: 'contact@livreurplus.tg',
+        address: 'Tokoin, Lomé, Togo',
+        hours: '7j/7 · 07h00 - 22h30',
+        sessionTimeout: 15,
+        zones: 'Tokoin, Hédzranawoé, Agoè-Nyivé, Légbassito, Adidogomé, Ségbé, Bè, Kodjoviakopé, Baguida, Avepozo, Kégué, Djidjolé',
+        payments: 'Mixx by Yas, Moov Money, Cash à la livraison'
+      },
+      admins: [
+        { id: 'ADM-01', name: 'Koffi Mensah', email: 'admin@livreurplus.tg', role: 'super_admin', mfa: true, active: true },
+        { id: 'ADM-02', name: 'Afi Lawson', email: 'ops@livreurplus.tg', role: 'ops_admin', mfa: true, active: true },
+        { id: 'ADM-03', name: 'Komlan Agbeko', email: 'finance@livreurplus.tg', role: 'finance_manager', mfa: true, active: true },
+        { id: 'ADM-04', name: 'Ama Togbe', email: 'support@livreurplus.tg', role: 'support_agent', mfa: true, active: true },
+        { id: 'ADM-05', name: 'Yao Dossou', email: 'flotte@livreurplus.tg', role: 'fleet_manager', mfa: true, active: true }
+      ],
+      riders: [
+        { id: 'LIV-01', name: 'Kossi Amegan', phone: '+228 90 12 34 56', zone: 'Tokoin / Centre', kyc: 'Vérifié (CNI + Permis)', available: true, status: 'active', suspendReason: '', delivered: 142, rating: 4.9, dueAmount: 18500, commissionRate: 15, incidents: 0 },
+        { id: 'LIV-02', name: 'Edem Kodjo', phone: '+228 91 45 78 90', zone: 'Agoè / Légbassito', kyc: 'Vérifié (CNI + Permis)', available: true, status: 'active', suspendReason: '', delivered: 98, rating: 4.7, dueAmount: 12000, commissionRate: 15, incidents: 1 },
+        { id: 'LIV-03', name: 'Sena Attiogbe', phone: '+228 98 22 11 00', zone: 'Adidogomé / Ségbé', kyc: 'En cours de contrôle', available: false, status: 'active', suspendReason: '', delivered: 41, rating: 4.5, dueAmount: 4500, commissionRate: 15, incidents: 0 },
+        { id: 'LIV-04', name: 'Mawuli Kpodar', phone: '+228 92 77 66 55', zone: 'Baguida / Bè', kyc: 'Vérifié', available: false, status: 'suspended', suspendReason: 'Retard non justifié et encaissement tardif', delivered: 63, rating: 3.8, dueAmount: 0, commissionRate: 15, incidents: 2 }
+      ],
+      clients: [
+        { id: 'CLI-01', name: 'Boutique Kayi Mode', phone: '+228 90 88 77 66', quartier: 'Hédzranawoé', ordersCount: 34, totalPaid: 51000, claimsCount: 1, reportsCount: 0, status: 'active', suspendReason: '' },
+        { id: 'CLI-02', name: 'Saveurs du Golfe (Resto)', phone: '+228 93 11 22 33', quartier: 'Tokoin Ramco', ordersCount: 52, totalPaid: 68000, claimsCount: 0, reportsCount: 0, status: 'active', suspendReason: '' },
+        { id: 'CLI-03', name: 'Jean-Luc Tettekpo', phone: '+228 97 55 44 33', quartier: 'Agoè Assiyéyé', ordersCount: 7, totalPaid: 10500, claimsCount: 1, reportsCount: 1, status: 'active', suspendReason: '' }
+      ],
+      services: [
+        { id: 'SRV-01', name: 'Express Quartier', zone: 'Intra-quartier Lomé', price: 1000, extraFee: 0, commissionPct: 15, active: true },
+        { id: 'SRV-02', name: 'Grand Lomé', zone: 'Inter-quartiers Lomé', price: 1500, extraFee: 500, commissionPct: 15, active: true },
+        { id: 'SRV-03', name: 'Restauration', zone: 'Grand Lomé', price: 1500, extraFee: 0, commissionPct: 18, active: true },
+        { id: 'SRV-04', name: 'Pli Urgent', zone: 'Grand Lomé + Périphérie', price: 2000, extraFee: 500, commissionPct: 20, active: true }
+      ],
+      pricingHistory: [
+        { date: '2026-12-01 09:15', service: 'Grand Lomé', change: '1 200 FCFA → 1 500 FCFA', admin: 'Koffi Mensah' }
+      ],
+      orders: [
+        { id: 'LP-2026-101', date: '2026-12-08', clientId: 'CLI-01', clientName: 'Boutique Kayi Mode', pickup: 'Hédzranawoé', dropoff: 'Agoè Assiyéyé', service: 'Grand Lomé', parcel: 'Sac prêt-à-porter', price: 1500, payMode: 'Mixx by Yas', payStatus: 'confirmed', riderId: 'LIV-01', status: 'in_transit', cancelReason: '', history: ['08/12 14:10 Création', '08/12 14:12 Acceptée', '08/12 14:15 Affectée à Kossi Amegan'] },
+        { id: 'LP-2026-102', date: '2026-12-08', clientId: 'CLI-02', clientName: 'Saveurs du Golfe (Resto)', pickup: 'Tokoin Ramco', dropoff: 'Bè Klikamé', service: 'Restauration', parcel: '2 menus chauds', price: 1500, payMode: 'Cash livraison', payStatus: 'pending', riderId: '', status: 'pending', cancelReason: '', history: ['08/12 15:02 Création'] },
+        { id: 'LP-2026-103', date: '2026-12-08', clientId: 'CLI-03', clientName: 'Jean-Luc Tettekpo', pickup: 'Adidogomé', dropoff: 'Tokoin Centre', service: 'Pli Urgent', parcel: 'Dossier administratif', price: 2000, payMode: 'Moov Money', payStatus: 'confirmed', riderId: 'LIV-02', status: 'delivered', cancelReason: '', history: ['08/12 10:00 Création', '08/12 10:32 Livré'] },
+        { id: 'LP-2026-104', date: '2026-12-07', clientId: 'CLI-01', clientName: 'Boutique Kayi Mode', pickup: 'Hédzranawoé', dropoff: 'Baguida', service: 'Grand Lomé', parcel: 'Chaussures', price: 1500, payMode: 'Mixx by Yas', payStatus: 'confirmed', riderId: 'LIV-01', status: 'delivered', cancelReason: '', history: ['07/12 16:00 Livré'] },
+        { id: 'LP-2026-105', date: '2026-12-07', clientId: 'CLI-03', clientName: 'Jean-Luc Tettekpo', pickup: 'Agoè', dropoff: 'Kégué', service: 'Express Quartier', parcel: 'Colis', price: 1000, payMode: 'Cash livraison', payStatus: 'failed', riderId: '', status: 'cancelled', cancelReason: 'Client injoignable au retrait', history: ['07/12 11:20 Annulée : Client injoignable'] }
+      ],
+      transactions: [
+        { ref: 'TRX-9001', orderId: 'LP-2026-101', channel: 'Mixx by Yas', amount: 1500, commission: 225, riderShare: 1275, status: 'confirmed', idempotencyKey: 'IDEMP-101', webhookVerified: true },
+        { ref: 'TRX-9002', orderId: 'LP-2026-102', channel: 'Cash livraison', amount: 1500, commission: 270, riderShare: 1230, status: 'pending', idempotencyKey: 'IDEMP-102', webhookVerified: false },
+        { ref: 'TRX-9003', orderId: 'LP-2026-103', channel: 'Moov Money', amount: 2000, commission: 400, riderShare: 1600, status: 'confirmed', idempotencyKey: 'IDEMP-103', webhookVerified: true },
+        { ref: 'TRX-9004', orderId: 'LP-2026-105', channel: 'Mixx by Yas', amount: 1000, commission: 0, riderShare: 0, status: 'failed', idempotencyKey: 'IDEMP-105', webhookVerified: true }
+      ],
+      tickets: [
+        { id: 'REC-01', orderId: 'LP-2026-103', clientName: 'Jean-Luc Tettekpo', riderName: 'Edem Kodjo', priority: 'urgent', assignee: 'Ama Togbe', status: 'open', subject: 'Enveloppe légèrement froissée à l’arrivée', notes: ['Dossier ouvert suite appel client'], resolution: '' },
+        { id: 'REC-02', orderId: 'LP-2026-104', clientName: 'Boutique Kayi Mode', riderName: 'Kossi Amegan', priority: 'normal', assignee: 'Afi Lawson', status: 'resolved', subject: 'Confirmation de reversement encaissement', notes: ['Vérifié avec la finance'], resolution: 'Reversement Mixx effectué sous réf TRX-9001' }
+      ],
+      notifications: [
+        { date: '2026-12-08 14:15', target: 'Boutique Kayi Mode', type: 'Changement statut', message: 'Votre commande LP-2026-101 est en cours de livraison.', channel: 'WhatsApp', status: 'Envoyé' },
+        { date: '2026-12-08 14:15', target: 'Kossi Amegan (Livreur)', type: 'Nouvelle mission', message: 'Course LP-2026-101 : Hédzranawoé → Agoè Assiyéyé.', channel: 'SMS / App', status: 'Envoyé' },
+        { date: '2026-12-07 11:25', target: 'Jean-Luc Tettekpo', type: 'Échec paiement', message: 'Transaction TRX-9004 non aboutie.', channel: 'WhatsApp', status: 'Erreur passerelle' }
+      ],
+      alerts: [
+        { id: 'ALT-01', severity: 'high', category: 'Sécurité', title: '2 tentatives de connexion échouées détectées', detail: 'IP 197.149.x.x sur ops@livreurplus.tg', date: '2026-12-08 13:40', status: 'open' },
+        { id: 'ALT-02', severity: 'high', category: 'Opérations', title: 'Commande LP-2026-102 en attente depuis > 25 min', detail: 'Aucun livreur encore affecté sur Tokoin Ramco', date: '2026-12-08 15:28', status: 'open' },
+        { id: 'ALT-03', severity: 'medium', category: 'Finance', title: 'Échec paiement Mobile Money TRX-9004', detail: 'Timeout opérateur Mixx by Yas', date: '2026-12-07 11:21', status: 'resolved' }
+      ],
+      backups: [
+        { id: 'BKP-20261208-0200', date: '2026-12-08 02:00', scope: 'Base PostgreSQL + Docs KYC', size: '412 Mo', integrity: 'SHA-256 OK', restoreTested: 'Oui (05/12/2026)' },
+        { id: 'BKP-20261207-0200', date: '2026-12-07 02:00', scope: 'Base PostgreSQL + Docs KYC', size: '408 Mo', integrity: 'SHA-256 OK', restoreTested: 'Oui (05/12/2026)' }
+      ],
+      auditLogs: [
+        { timestamp: '2026-12-08 14:15:10', actor: 'Afi Lawson (ADM-02)', action: 'ORDER_ASSIGN_RIDER', target: 'LP-2026-101', diff: 'Aucun → LIV-01 (Kossi Amegan)', meta: 'Role: ops_admin | Session: valide' },
+        { timestamp: '2026-12-01 09:15:00', actor: 'Koffi Mensah (ADM-01)', action: 'PRICING_UPDATE', target: 'SRV-02 (Grand Lomé)', diff: '1 200 FCFA → 1 500 FCFA', meta: 'Role: super_admin | Non rétroactif' }
+      ]
+    };
+
+    /* =========================================================================
+       3. UTILITAIRES DE SÉCURITÉ, RBAC & AUDIT
+       ========================================================================= */
+    function esc(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function fmtFcfa(n) {
+      return Number(n || 0).toLocaleString('fr-FR') + ' FCFA';
+    }
+
+    function nowStr() {
+      const d = new Date();
+      return d.toISOString().slice(0, 16).replace('T', ' ');
+    }
+
+    function hasPerm(perm) {
+      if (!state.currentUser) return false;
+      const roleCfg = ROLES[state.currentUser.role];
+      if (!roleCfg) return false;
+      return roleCfg.perms.includes('*') || roleCfg.perms.includes(perm);
+    }
+
+    function requirePerm(perm) {
+      if (!hasPerm(perm)) {
+        toast('Accès refusé : permission insuffisante (' + perm + ')', true);
+        logAudit('UNAUTHORIZED_ACTION_ATTEMPT', perm, 'Refusé', 'Bloqué par contrôle RBAC');
+        return false;
+      }
+      return true;
+    }
+
+    function logAudit(action, target, diff = '—', meta = '') {
+      const actor = state.currentUser ? `${state.currentUser.name} (${state.currentUser.id})` : 'Anonyme';
+      state.auditLogs.unshift({
+        timestamp: nowStr(),
+        actor,
+        action,
+        target,
+        diff,
+        meta: meta || `Rôle: ${state.currentUser?.role || 'none'}`
+      });
+      renderAudit();
+    }
+
+    function toast(msg) {
+      const box = document.getElementById('toastBox');
+      const el = document.createElement('div');
+      el.className = 'toast';
+      el.textContent = msg;
+      box.appendChild(el);
+      setTimeout(() => el.remove(), 3800);
+    }
+
+    function openAdminModal(title, html) {
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalBody').innerHTML = html;
+      document.getElementById('adminModal').classList.add('open');
+    }
+
+    function closeAdminModal() {
+      document.getElementById('adminModal').classList.remove('open');
+    }
+
+    /* =========================================================================
+       4. AUTHENTIFICATION, MFA, ANTI-FORCE BRUTE & EXPIRATION DE SESSION
+       ========================================================================= */
+    function handleLogin(e) {
+      e.preventDefault();
+      const errEl = document.getElementById('loginError');
+      if (Date.now() < state.lockedUntil) {
+        const sec = Math.ceil((state.lockedUntil - Date.now()) / 1000);
+        errEl.textContent = `Trop de tentatives. Réessayez dans ${sec}s.`;
+        return;
+      }
+
+      const email = document.getElementById('loginEmail').value.trim();
+      const pwd = document.getElementById('loginPassword').value;
+      const mfa = document.getElementById('loginMfa').value.trim();
+      const roleOverride = document.getElementById('loginRoleOverride').value;
+
+      if (email !== 'admin@livreurplus.tg' || pwd !== 'Lome2026!' || !/^\d{6}$/.test(mfa)) {
+        state.failedAttempts++;
+        logAudit('LOGIN_FAILED', email, `Tentative #${state.failedAttempts}`, 'Identifiants ou MFA invalides');
+        if (state.failedAttempts >= 3) {
+          state.lockedUntil = Date.now() + 30000;
+          state.alerts.unshift({
+            id: 'ALT-' + Date.now(),
+            severity: 'high',
+            category: 'Sécurité',
+            title: 'Blocage temporaire après 3 échecs de connexion',
+            detail: `Compte ciblé : ${email}`,
+            date: nowStr(),
+            status: 'open'
+          });
+          errEl.textContent = 'Compte temporairement verrouillé (30s) suite à 3 échecs.';
+        } else {
+          errEl.textContent = `Identifiants ou code MFA invalides (${state.failedAttempts}/3).`;
+        }
+        return;
+      }
+
+      state.failedAttempts = 0;
+      errEl.textContent = '';
+      state.currentUser = {
+        id: 'ADM-01',
+        name: 'Koffi Mensah',
+        email,
+        role: roleOverride
+      };
+      state.inactivitySeconds = (Number(state.settings.sessionTimeout) || 15) * 60;
+
+      document.getElementById('authScreen').style.display = 'none';
+      document.getElementById('adminShell').classList.add('active');
+      document.getElementById('sidebarUserName').textContent = state.currentUser.name;
+      document.getElementById('sidebarUserRole').textContent = ROLES[roleOverride].label;
+      document.getElementById('topbarRoleBadge').textContent = ROLES[roleOverride].label;
+
+      logAudit('LOGIN_SUCCESS_MFA', email, 'Session ouverte', `Profil actif: ${ROLES[roleOverride].label}`);
+      applyRbacUi();
+      renderAll();
+      toast('Bienvenue sur la console LivreurPlus Togo');
+    }
+
+    function logout(reason = 'Déconnexion') {
+      if (state.currentUser) {
+        logAudit('LOGOUT', state.currentUser.email, reason);
+      }
+      state.currentUser = null;
+      document.getElementById('adminShell').classList.remove('active');
+      document.getElementById('authScreen').style.display = 'flex';
+      toast(reason);
+    }
+
+    // Réinitialisation du compteur d'inactivité
+    ['click', 'keydown', 'mousemove'].forEach(evt => {
+      document.addEventListener(evt, () => {
+        if (state.currentUser) {
+          state.inactivitySeconds = (Number(state.settings.sessionTimeout) || 15) * 60;
+        }
+      });
+    });
+
+    setInterval(() => {
+      if (!state.currentUser) return;
+      state.inactivitySeconds--;
+      const m = String(Math.floor(state.inactivitySeconds / 60)).padStart(2, '0');
+      const s = String(state.inactivitySeconds % 60).padStart(2, '0');
+      document.getElementById('sessionTimer').textContent = `${m}:${s}`;
+      if (state.inactivitySeconds <= 0) {
+        logout('Session expirée automatiquement après inactivité');
+      }
+    }, 1000);
+
+    function applyRbacUi() {
+      document.querySelectorAll('[data-perm]').forEach(el => {
+        const p = el.getAttribute('data-perm');
+        el.style.display = hasPerm(p) ? '' : 'none';
+      });
+    }
+
+    /* =========================================================================
+       5. NAVIGATION
+       ========================================================================= */
+    const VIEW_TITLES = {
+      dashboard: 'Tableau de bord principal',
+      orders: 'Gestion des commandes',
+      riders: 'Gestion des livreurs',
+      clients: 'Gestion des clients',
+      finance: 'Paiements & Finances',
+      pricing: 'Tarifs & Services',
+      tickets: 'Réclamations & Incidents',
+      notifications: 'Gestion des notifications',
+      alerts: 'Centre d’alertes & surveillance',
+      admins: 'Administrateurs & Autorisations (RBAC)',
+      audit: 'Journal d’audit & traçabilité',
+      backups: 'Sauvegardes & reprise après incident',
+      settings: 'Paramètres généraux',
+      reports: 'Rapports & exportations'
+    };
+
+    function switchView(viewId, btn) {
+      document.querySelectorAll('.view-section').forEach(s => s.classList.remove('active'));
+      const target = document.getElementById('view-' + viewId);
+      if (target) target.classList.add('active');
+
+      document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+      const navBtn = btn || document.querySelector(`.nav-item[data-view="${viewId}"]`);
+      if (navBtn) navBtn.classList.add('active');
+
+      document.getElementById('pageTitle').textContent = VIEW_TITLES[viewId] || 'Administration';
+      document.getElementById('sidebar').classList.remove('open');
+      applyRbacUi();
+    }
+
+    function toggleSidebar() {
+      document.getElementById('sidebar').classList.toggle('open');
+    }
+
+    /* =========================================================================
+       6. RENDU DU TABLEAU DE BORD & GRAPHIQUES
+       ========================================================================= */
+    function renderDashboard() {
+      const orders = state.orders;
+      const totalOrders = orders.length;
+      const pending = orders.filter(o => o.status === 'pending').length;
+      const accepted = orders.filter(o => o.status === 'accepted').length;
+      const inTransit = orders.filter(o => o.status === 'in_transit').length;
+      const delivered = orders.filter(o => o.status === 'delivered').length;
+      const cancelled = orders.filter(o => o.status === 'cancelled').length;
+
+      const availRiders = state.riders.filter(r => r.available && r.status === 'active').length;
+      const unavailRiders = state.riders.length - availRiders;
+
+      const confirmedTrx = state.transactions.filter(t => t.status === 'confirmed');
+      const pendingTrx = state.transactions.filter(t => t.status === 'pending');
+      const dailyRev = confirmedTrx.reduce((s, t) => s + t.amount, 0);
+      const commissions = confirmedTrx.reduce((s, t) => s + t.commission, 0);
+      const openTickets = state.tickets.filter(t => t.status !== 'resolved').length;
+      const openAlerts = state.alerts.filter(a => a.status === 'open').length;
+
+      document.getElementById('navOrderCount').textContent = pending + inTransit;
+      document.getElementById('navRiderCount').textContent = availRiders;
+      document.getElementById('navTicketCount').textContent = openTickets;
+      document.getElementById('navAlertCount').textContent = openAlerts;
+      document.getElementById('topAlertNum').textContent = openAlerts;
+
+      const kpis = [
+        ['Total commandes', totalOrders, `${delivered} terminées · ${cancelled} annulées`],
+        ['Commandes en attente', pending, `${accepted} acceptées · ${inTransit} en cours`],
+        ['Clients inscrits', state.clients.length, 'Particuliers & partenaires'],
+        ['Livreurs inscrits', state.riders.length, `${availRiders} disponibles · ${unavailRiders} indisponibles`],
+        ['CA Journalier (confirmé)', fmtFcfa(dailyRev), 'Hebdo: 48 500 FCFA · Mensuel: 192 000 FCFA'],
+        ['Paiements reçus / attente', `${confirmedTrx.length} / ${pendingTrx.length}`, `En attente: ${fmtFcfa(pendingTrx.reduce((s,t)=>s+t.amount,0))}`],
+        ['Commissions plateforme', fmtFcfa(commissions), 'Calculées sur paiements confirmés'],
+        ['Réclamations & Alertes', `${openTickets} récl. / ${openAlerts} alertes`, 'Suivi prioritaire actif']
+      ];
+
+      document.getElementById('dashboardKpis').innerHTML = kpis.map(([lbl, val, sub]) => `
+        <div class="kpi-card">
+          <div class="kpi-label">${esc(lbl)}</div>
+          <div class="kpi-val">${esc(val)}</div>
+          <div class="kpi-sub">${esc(sub)}</div>
+        </div>
+      `).join('');
+
+      // Graphiques simples
+      const days = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'];
+      const orderSeries = [14, 18, 16, 22, 27, 31, 19];
+      const maxO = Math.max(...orderSeries);
+      document.getElementById('chartOrders').innerHTML = orderSeries.map((v, i) => `
+        <div class="chart-col">
+          <span class="chart-val">${v}</span>
+          <div class="chart-bar" style="height:${Math.round((v / maxO) * 115)}px;"></div>
+          <span class="chart-lbl">${days[i]}</span>
+        </div>
+      `).join('');
+
+      const revSeries = [21, 27, 24, 33, 41, 48, 29];
+      const maxR = Math.max(...revSeries);
+      document.getElementById('chartRevenue').innerHTML = revSeries.map((v, i) => `
+        <div class="chart-col">
+          <span class="chart-val">${v}k</span>
+          <div class="chart-bar dark" style="height:${Math.round((v / maxR) * 115)}px;"></div>
+          <span class="chart-lbl">${days[i]}</span>
+        </div>
+      `).join('');
+
+      document.getElementById('dashRidersTable').innerHTML = state.riders.map(r => `
+        <tr>
+          <td><strong>${esc(r.name)}</strong></td>
+          <td>${esc(r.zone)}</td>
+          <td>${r.delivered}</td>
+          <td>★ ${r.rating}</td>
+          <td>${r.status === 'suspended'
+            ? '<span class="badge badge-red">Suspendu</span>'
+            : (r.available ? '<span class="badge badge-green">Disponible</span>' : '<span class="badge badge-neutral">Indisponible</span>')}</td>
+        </tr>
+      `).join('');
+
+      document.getElementById('dashAlertsList').innerHTML = state.alerts.slice(0, 4).map(a => `
+        <div style="padding:10px 12px;border:1px solid var(--border);border-radius:12px;margin-bottom:8px;display:flex;justify-content:space-between;gap:10px;align-items:center;">
+          <div>
+            <span class="badge ${a.severity === 'high' ? 'badge-red' : 'badge-amber'}">${esc(a.category)}</span>
+            <strong style="font-size:0.84rem;margin-left:6px;">${esc(a.title)}</strong>
+            <div style="font-size:0.76rem;color:var(--text-muted);margin-top:2px;">${esc(a.detail)}</div>
+          </div>
+          <span class="badge ${a.status === 'open' ? 'badge-red' : 'badge-green'}">${a.status === 'open' ? 'Ouverte' : 'Traitée'}</span>
+        </div>
+      `).join('');
+    }
+
+    /* =========================================================================
+       7. COMMANDES (FILTRES, AFFECTATION, TRANSITIONS, ANNULATION MOTIVÉE, CSV)
+       ========================================================================= */
+    function renderOrders() {
+      const q = (document.getElementById('orderSearch').value || '').toLowerCase();
+      const d = document.getElementById('orderDateFilter').value;
+      const st = document.getElementById('orderStatusFilter').value;
+      const srv = document.getElementById('orderServiceFilter').value;
+
+      const filtered = state.orders.filter(o => {
+        if (q && !o.id.toLowerCase().includes(q) && !o.clientName.toLowerCase().includes(q)) return false;
+        if (d && o.date !== d) return false;
+        if (st && o.status !== st) return false;
+        if (srv && o.service !== srv) return false;
+        return true;
+      });
+
+      document.getElementById('ordersTableBody').innerHTML = filtered.map(o => {
+        const rider = state.riders.find(r => r.id === o.riderId);
+        const [stLabel, stClass] = STATUS_LABELS[o.status] || [o.status, 'badge-neutral'];
+        return `
+          <tr>
+            <td><strong>${esc(o.id)}</strong><div style="font-size:0.74rem;color:var(--text-muted);">${esc(o.date)}</div></td>
+            <td><strong>${esc(o.clientName)}</strong></td>
+            <td>${esc(o.pickup)} → <strong>${esc(o.dropoff)}</strong></td>
+            <td><span class="badge badge-neutral">${esc(o.service)}</span><div style="font-size:0.76rem;color:var(--text-muted);margin-top:2px;">${esc(o.parcel)}</div></td>
+            <td><strong>${fmtFcfa(o.price)}</strong><div style="font-size:0.75rem;color:var(--text-muted);">${esc(o.payMode)} (${esc(o.payStatus)})</div></td>
+            <td>${rider ? esc(rider.name) : '<span style="color:var(--amber);font-weight:700;">Non affecté</span>'}</td>
+            <td><span class="badge ${stClass}">${esc(stLabel)}</span></td>
+            <td>
+              <div style="display:flex;gap:5px;flex-wrap:wrap;">
+                <button class="btn btn-secondary btn-sm" onclick="viewOrderDetail('${esc(o.id)}')">Détails</button>
+                <button class="btn btn-secondary btn-sm" onclick="openAssignRiderModal('${esc(o.id)}')">Livreur</button>
+                ${o.status === 'pending' ? `<button class="btn btn-orange btn-sm" onclick="changeOrderStatus('${esc(o.id)}','accepted')">Accepter</button>` : ''}
+                ${o.status === 'accepted' ? `<button class="btn btn-orange btn-sm" onclick="changeOrderStatus('${esc(o.id)}','in_transit')">Démarrer</button>` : ''}
+                ${o.status === 'in_transit' ? `<button class="btn btn-primary btn-sm" onclick="changeOrderStatus('${esc(o.id)}','delivered')">Terminer</button>` : ''}
+                ${o.status !== 'cancelled' && o.status !== 'delivered' ? `<button class="btn btn-danger btn-sm" onclick="openCancelOrderModal('${esc(o.id)}')">Annuler</button>` : ''}
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function viewOrderDetail(orderId) {
+      const o = state.orders.find(x => x.id === orderId);
+      if (!o) return;
+      openAdminModal(`Détail commande ${o.id}`, `
+        <p><strong>Client :</strong> ${esc(o.clientName)}</p>
+        <p><strong>Départ :</strong> ${esc(o.pickup)} | <strong>Destination :</strong> ${esc(o.dropoff)}</p>
+        <p><strong>Service :</strong> ${esc(o.service)} — <strong>Colis :</strong> ${esc(o.parcel)}</p>
+        <p><strong>Montant :</strong> ${fmtFcfa(o.price)} (${esc(o.payMode)} · ${esc(o.payStatus)})</p>
+        ${o.cancelReason ? `<p style="color:var(--red);"><strong>Motif annulation :</strong> ${esc(o.cancelReason)}</p>` : ''}
+        <hr style="margin:12px 0;border:none;border-top:1px solid var(--border);">
+        <strong>Historique des modifications :</strong>
+        <ul style="margin-top:8px;padding-left:18px;font-size:0.84rem;">
+          ${o.history.map(h => `<li>${esc(h)}</li>`).join('')}
+        </ul>
+      `);
+    }
+
+    function openAssignRiderModal(orderId) {
+      if (!hasPerm('orders.manage') && !hasPerm('orders.assign')) {
+        requirePerm('orders.assign');
+        return;
+      }
+      const o = state.orders.find(x => x.id === orderId);
+      const eligibleRiders = state.riders.filter(r => r.status === 'active');
+      openAdminModal(`Affecter un livreur — ${o.id}`, `
+        <p style="font-size:0.84rem;color:var(--text-muted);margin-bottom:10px;">
+          Les livreurs suspendus sont automatiquement exclus de la liste d'affectation.
+        </p>
+        <div class="form-row">
+          <label>Choisir un livreur actif</label>
+          <select id="assignRiderSelect" class="select">
+            ${eligibleRiders.map(r => `<option value="${esc(r.id)}" ${r.id === o.riderId ? 'selected' : ''}>${esc(r.name)} (${esc(r.zone)}) ${r.available ? '— Disponible' : '— Occupé'}</option>`).join('')}
+          </select>
+        </div>
+        <button class="btn btn-orange" style="width:100%;" onclick="confirmAssignRider('${esc(o.id)}')">Confirmer l'affectation</button>
+      `);
+    }
+
+    function confirmAssignRider(orderId) {
+      const o = state.orders.find(x => x.id === orderId);
+      const riderId = document.getElementById('assignRiderSelect').value;
+      const rider = state.riders.find(r => r.id === riderId);
+      if (!rider || rider.status !== 'active') {
+        toast('Impossible d’affecter un livreur suspendu ou introuvable');
+        return;
+      }
+      const prev = o.riderId || 'Aucun';
+      o.riderId = rider.id;
+      o.history.push(`${nowStr()} Affectation livreur : ${rider.name}`);
+      logAudit('ORDER_ASSIGN_RIDER', o.id, `${prev} → ${rider.id} (${rider.name})`);
+      closeAdminModal();
+      renderAll();
+      toast(`Livreur ${rider.name} affecté à ${o.id}`);
+    }
+
+    function changeOrderStatus(orderId, nextStatus) {
+      if (!requirePerm('orders.manage')) return;
+      const o = state.orders.find(x => x.id === orderId);
+      if (!o || !VALID_TRANSITIONS[o.status]?.includes(nextStatus)) {
+        toast('Transition de statut interdite par les règles métier');
+        return;
+      }
+      if ((nextStatus === 'in_transit' || nextStatus === 'delivered') && !o.riderId) {
+        toast('Affectez d’abord un livreur actif avant de démarrer la course');
+        return;
+      }
+      const prev = o.status;
+      o.status = nextStatus;
+      o.history.push(`${nowStr()} Statut : ${prev} → ${nextStatus}`);
+      logAudit('ORDER_STATUS_CHANGE', o.id, `${prev} → ${nextStatus}`);
+      renderAll();
+      toast(`Commande ${o.id} mise à jour`);
+    }
+
+    function openCancelOrderModal(orderId) {
+      if (!requirePerm('orders.cancel')) return;
+      openAdminModal(`Annuler la commande ${orderId}`, `
+        <div class="form-row">
+          <label>Motif obligatoire d'annulation</label>
+          <textarea id="cancelReasonInput" class="textarea" rows="3" placeholder="Ex: Demande du client avant ramassage..." required></textarea>
+        </div>
+        <button class="btn btn-danger" style="width:100%;" onclick="confirmCancelOrder('${esc(orderId)}')">Confirmer l'annulation</button>
+      `);
+    }
+
+    function confirmCancelOrder(orderId) {
+      const reason = document.getElementById('cancelReasonInput').value.trim();
+      if (reason.length < 5) {
+        toast('Un motif détaillé (min. 5 caractères) est obligatoire');
+        return;
+      }
+      const o = state.orders.find(x => x.id === orderId);
+      const prev = o.status;
+      o.status = 'cancelled';
+      o.cancelReason = reason;
+      o.history.push(`${nowStr()} Annulée : ${reason}`);
+      logAudit('ORDER_CANCELLED', o.id, `${prev} → cancelled`, `Motif: ${reason}`);
+      closeAdminModal();
+      renderAll();
+      toast(`Commande ${o.id} annulée et journalisée`);
+    }
+
+    function openNewOrderModal() {
+      if (!requirePerm('orders.create')) return;
+      openAdminModal('Créer une nouvelle commande', `
+        <div class="form-row"><label>Client</label>
+          <select id="newOrdClient" class="select">
+            ${state.clients.filter(c => c.status === 'active').map(c => `<option value="${esc(c.id)}">${esc(c.name)} (${esc(c.quartier)})</option>`).join('')}
+          </select>
+        </div>
+        <div class="form-row"><label>Quartier de départ</label><input id="newOrdPickup" class="input" placeholder="Ex: Tokoin Ramco" /></div>
+        <div class="form-row"><label>Quartier de destination</label><input id="newOrdDropoff" class="input" placeholder="Ex: Agoè Assiyéyé" /></div>
+        <div class="form-row"><label>Service</label>
+          <select id="newOrdService" class="select">
+            ${state.services.filter(s => s.active).map(s => `<option value="${esc(s.id)}">${esc(s.name)} — ${fmtFcfa(s.price)}</option>`).join('')}
+          </select>
+        </div>
+        <div class="form-row"><label>Description du colis</label><input id="newOrdParcel" class="input" placeholder="Ex: Colis boutique" /></div>
+        <div class="form-row"><label>Mode de paiement</label>
+          <select id="newOrdPay" class="select">
+            <option>Mixx by Yas</option>
+            <option>Moov Money</option>
+            <option>Cash livraison</option>
+          </select>
+        </div>
+        <button class="btn btn-orange" style="width:100%;" onclick="createOrder()">Enregistrer la commande</button>
+      `);
+    }
+
+    function createOrder() {
+      const clientId = document.getElementById('newOrdClient').value;
+      const pickup = document.getElementById('newOrdPickup').value.trim();
+      const dropoff = document.getElementById('newOrdDropoff').value.trim();
+      const srvId = document.getElementById('newOrdService').value;
+      const parcel = document.getElementById('newOrdParcel').value.trim() || 'Colis standard';
+      const payMode = document.getElementById('newOrdPay').value;
+
+      if (!pickup || !dropoff) {
+        toast('Veuillez renseigner le départ et la destination');
+        return;
+      }
+      const client = state.clients.find(c => c.id === clientId);
+      const srv = state.services.find(s => s.id === srvId);
+      const id = 'LP-2026-' + (100 + state.orders.length + 1);
+
+      state.orders.unshift({
+        id,
+        date: new Date().toISOString().slice(0, 10),
+        clientId: client.id,
+        clientName: client.name,
+        pickup,
+        dropoff,
+        service: srv.name,
+        parcel,
+        price: srv.price, // Prix figé au moment de la commande
+        payMode,
+        payStatus: 'pending',
+        riderId: '',
+        status: 'pending',
+        cancelReason: '',
+        history: [`${nowStr()} Créée par ${state.currentUser.name}`]
+      });
+
+      logAudit('ORDER_CREATED', id, `${pickup} → ${dropoff} (${fmtFcfa(srv.price)})`);
+      closeAdminModal();
+      renderAll();
+      toast(`Commande ${id} créée`);
+    }
+
+    function exportOrdersCsv() {
+      if (!requirePerm('orders.export')) return;
+      const headers = ['Reference', 'Date', 'Client', 'Depart', 'Destination', 'Service', 'Prix_FCFA', 'Paiement', 'Statut'];
+      const rows = state.orders.map(o => [o.id, o.date, o.clientName, o.pickup, o.dropoff, o.service, o.price, o.payMode, o.status]);
+      downloadCsv('livreurplus_commandes.csv', [headers, ...rows]);
+      logAudit('EXPORT_CSV', 'Commandes', `${rows.length} lignes exportées`);
+    }
+
+    /* =========================================================================
+       8. LIVREURS (AJOUT, KYC, DISPONIBILITÉ, SUSPENSION MOTIVÉE)
+       ========================================================================= */
+    function renderRiders() {
+      document.getElementById('ridersTableBody').innerHTML = state.riders.map(r => `
+        <tr>
+          <td><strong>${esc(r.name)}</strong><div style="font-size:0.74rem;color:var(--text-muted);">${esc(r.id)}</div></td>
+          <td>${esc(r.phone)}<div style="font-size:0.75rem;color:var(--text-muted);">${esc(r.zone)}</div></td>
+          <td><span class="badge ${r.kyc.startsWith('Vérifié') ? 'badge-green' : 'badge-amber'}">${esc(r.kyc)}</span></td>
+          <td>${r.status === 'suspended'
+            ? '<span class="badge badge-red">Bloqué (suspendu)</span>'
+            : (r.available ? '<span class="badge badge-green">Disponible</span>' : '<span class="badge badge-neutral">Indisponible</span>')}</td>
+          <td>${r.delivered} livrées · ★ ${r.rating}<div style="font-size:0.74rem;color:var(--text-muted);">Incidents: ${r.incidents}</div></td>
+          <td><strong>${fmtFcfa(r.dueAmount)}</strong></td>
+          <td>${r.status === 'active'
+            ? '<span class="badge badge-green">Actif</span>'
+            : `<span class="badge badge-red">Suspendu</span><div style="font-size:0.72rem;color:var(--red);margin-top:2px;">${esc(r.suspendReason)}</div>`}</td>
+          <td>
+            <div style="display:flex;gap:5px;flex-wrap:wrap;">
+              ${r.status === 'active' ? `<button class="btn btn-secondary btn-sm" onclick="toggleRiderAvail('${esc(r.id)}')">Basculer dispo</button>` : ''}
+              ${r.status === 'active'
+                ? `<button class="btn btn-danger btn-sm" onclick="openSuspendRiderModal('${esc(r.id)}')">Suspendre</button>`
+                : `<button class="btn btn-primary btn-sm" onclick="reactivateRider('${esc(r.id)}')">Réactiver</button>`}
+            </div>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function openAddRiderModal() {
+      if (!requirePerm('riders.manage')) return;
+      openAdminModal('Ajouter un livreur', `
+        <div class="form-row"><label>Nom complet</label><input id="newRiderName" class="input" placeholder="Ex: Komi Agbo" /></div>
+        <div class="form-row"><label>Téléphone / WhatsApp</label><input id="newRiderPhone" class="input" placeholder="+228 90 ..." /></div>
+        <div class="form-row"><label>Zone principale à Lomé</label><input id="newRiderZone" class="input" placeholder="Ex: Tokoin / Hédzranawoé" /></div>
+        <div class="form-row"><label>Vérification KYC</label>
+          <select id="newRiderKyc" class="select">
+            <option>Vérifié (CNI + Permis)</option>
+            <option>En cours de contrôle</option>
+          </select>
+        </div>
+        <button class="btn btn-orange" style="width:100%;" onclick="addRider()">Enregistrer le livreur</button>
+      `);
+    }
+
+    function addRider() {
+      const name = document.getElementById('newRiderName').value.trim();
+      const phone = document.getElementById('newRiderPhone').value.trim();
+      const zone = document.getElementById('newRiderZone').value.trim();
+      const kyc = document.getElementById('newRiderKyc').value;
+      if (!name || !phone) { toast('Nom et téléphone requis'); return; }
+      const id = 'LIV-0' + (state.riders.length + 1);
+      state.riders.push({ id, name, phone, zone: zone || 'Lomé', kyc, available: true, status: 'active', suspendReason: '', delivered: 0, rating: 5.0, dueAmount: 0, commissionRate: 15, incidents: 0 });
+      logAudit('RIDER_CREATED', id, `${name} (${phone})`);
+      closeAdminModal();
+      renderAll();
+      toast(`Livreur ${name} ajouté`);
+    }
+
+    function toggleRiderAvail(riderId) {
+      if (!requirePerm('riders.manage')) return;
+      const r = state.riders.find(x => x.id === riderId);
+      if (!r || r.status !== 'active') return;
+      r.available = !r.available;
+      logAudit('RIDER_AVAILABILITY', r.id, r.available ? 'Disponible' : 'Indisponible');
+      renderAll();
+    }
+
+    function openSuspendRiderModal(riderId) {
+      if (!requirePerm('riders.manage')) return;
+      openAdminModal(`Suspendre le livreur ${riderId}`, `
+        <div class="form-row">
+          <label>Motif obligatoire de suspension</label>
+          <textarea id="suspendRiderReason" class="textarea" rows="3" placeholder="Ex: Non-respect des procédures d'encaissement..."></textarea>
+        </div>
+        <button class="btn btn-danger" style="width:100%;" onclick="confirmSuspendRider('${esc(riderId)}')">Confirmer la suspension</button>
+      `);
+    }
+
+    function confirmSuspendRider(riderId) {
+      const reason = document.getElementById('suspendRiderReason').value.trim();
+      if (reason.length < 5) { toast('Motif obligatoire (min. 5 caractères)'); return; }
+      const r = state.riders.find(x => x.id === riderId);
+      r.status = 'suspended';
+      r.available = false;
+      r.suspendReason = reason;
+      logAudit('RIDER_SUSPENDED', r.id, 'active → suspended', `Motif: ${reason}`);
+      closeAdminModal();
+      renderAll();
+      toast(`Livreur ${r.name} suspendu`);
+    }
+
+    function reactivateRider(riderId) {
+      if (!requirePerm('riders.manage')) return;
+      const r = state.riders.find(x => x.id === riderId);
+      r.status = 'active';
+      r.suspendReason = '';
+      logAudit('RIDER_REACTIVATED', r.id, 'suspended → active');
+      renderAll();
+      toast(`Livreur ${r.name} réactivé`);
+    }
+
+    /* =========================================================================
+       9. CLIENTS
+       ========================================================================= */
+    function renderClients() {
+      const q = (document.getElementById('clientSearch').value || '').toLowerCase();
+      const list = state.clients.filter(c => !q || c.name.toLowerCase().includes(q) || c.phone.includes(q) || c.quartier.toLowerCase().includes(q));
+      document.getElementById('clientsTableBody').innerHTML = list.map(c => `
+        <tr>
+          <td><strong>${esc(c.name)}</strong><div style="font-size:0.74rem;color:var(--text-muted);">${esc(c.id)}</div></td>
+          <td>${esc(c.phone)}</td>
+          <td>${esc(c.quartier)}</td>
+          <td>${c.ordersCount}</td>
+          <td><strong>${fmtFcfa(c.totalPaid)}</strong></td>
+          <td>${c.claimsCount} récl. / ${c.reportsCount} signal.</td>
+          <td>${c.status === 'active'
+            ? '<span class="badge badge-green">Actif</span>'
+            : `<span class="badge badge-red">Suspendu</span><div style="font-size:0.72rem;color:var(--red);">${esc(c.suspendReason)}</div>`}</td>
+          <td>
+            ${c.status === 'active'
+              ? `<button class="btn btn-danger btn-sm" onclick="openClientToggleModal('${esc(c.id)}','suspend')">Suspendre</button>`
+              : `<button class="btn btn-primary btn-sm" onclick="openClientToggleModal('${esc(c.id)}','reactivate')">Réactiver</button>`}
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function openClientToggleModal(clientId, mode) {
+      if (!requirePerm('clients.manage')) return;
+      const label = mode === 'suspend' ? 'Motif de suspension (fraude avérée)' : 'Justification de réactivation';
+      openAdminModal(mode === 'suspend' ? 'Suspendre le compte client' : 'Réactiver le compte client', `
+        <div class="form-row">
+          <label>${label}</label>
+          <textarea id="clientReasonInput" class="textarea" rows="3" required></textarea>
+        </div>
+        <button class="btn ${mode === 'suspend' ? 'btn-danger' : 'btn-primary'}" style="width:100%;" onclick="confirmClientToggle('${esc(clientId)}','${mode}')">Valider</button>
+      `);
+    }
+
+    function confirmClientToggle(clientId, mode) {
+      const reason = document.getElementById('clientReasonInput').value.trim();
+      if (reason.length < 5) { toast('Justification obligatoire'); return; }
+      const c = state.clients.find(x => x.id === clientId);
+      c.status = mode === 'suspend' ? 'suspended' : 'active';
+      c.suspendReason = mode === 'suspend' ? reason : '';
+      logAudit(mode === 'suspend' ? 'CLIENT_SUSPENDED' : 'CLIENT_REACTIVATED', c.id, reason);
+      closeAdminModal();
+      renderClients();
+      toast('Statut client mis à jour');
+    }
+
+    /* =========================================================================
+       10. FINANCES, TARIFS, RÉCLAMATIONS, NOTIFS, ALERTES, ADMINS, AUDIT, BACKUPS
+       ========================================================================= */
+    function renderFinance() {
+      const confirmed = state.transactions.filter(t => t.status === 'confirmed').reduce((s, t) => s + t.amount, 0);
+      const pending = state.transactions.filter(t => t.status === 'pending').reduce((s, t) => s + t.amount, 0);
+      const refunded = state.transactions.filter(t => t.status === 'refunded').reduce((s, t) => s + t.amount, 0);
+      const dueRiders = state.riders.reduce((s, r) => s + r.dueAmount, 0);
+
+      document.getElementById('financeKpis').innerHTML = [
+        ['Paiements confirmés (serveur)', fmtFcfa(confirmed), 'Vérifiés via webhook'],
+        ['Paiements en attente', fmtFcfa(pending), 'Non encore confirmés'],
+        ['Remboursements effectués', fmtFcfa(refunded), 'Traçables & idempotents'],
+        ['Sommes dues aux livreurs', fmtFcfa(dueRiders), 'À reverser']
+      ].map(([l, v, s]) => `<div class="kpi-card"><div class="kpi-label">${esc(l)}</div><div class="kpi-val">${esc(v)}</div><div class="kpi-sub">${esc(s)}</div></div>`).join('');
+
+      document.getElementById('financeTableBody').innerHTML = state.transactions.map(t => `
+        <tr>
+          <td><strong>${esc(t.ref)}</strong><div style="font-size:0.72rem;color:var(--text-muted);">Idemp: ${esc(t.idempotencyKey)}</div></td>
+          <td>${esc(t.orderId)}</td>
+          <td>${esc(t.channel)}</td>
+          <td><strong>${fmtFcfa(t.amount)}</strong></td>
+          <td>${fmtFcfa(t.commission)}</td>
+          <td>${fmtFcfa(t.riderShare)}</td>
+          <td><span class="badge ${t.status === 'confirmed' ? 'badge-green' : t.status === 'pending' ? 'badge-amber' : 'badge-red'}">${esc(t.status)}</span></td>
+          <td>
+            <div style="display:flex;gap:5px;">
+              ${t.status === 'pending' ? `<button class="btn btn-primary btn-sm" onclick="verifyPaymentServer('${esc(t.ref)}')">Vérifier webhook</button>` : ''}
+              ${t.status === 'confirmed' ? `<button class="btn btn-danger btn-sm" onclick="openRefundModal('${esc(t.ref)}')">Rembourser</button>` : ''}
+            </div>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function verifyPaymentServer(ref) {
+      if (!requirePerm('finance.manage')) return;
+      const t = state.transactions.find(x => x.ref === ref);
+      if (!t || t.status !== 'pending') return;
+      t.status = 'confirmed';
+      t.webhookVerified = true;
+      const ord = state.orders.find(o => o.id === t.orderId);
+      if (ord) ord.payStatus = 'confirmed';
+      logAudit('PAYMENT_CONFIRMED_WEBHOOK', t.ref, 'pending → confirmed', `Idempotency: ${t.idempotencyKey}`);
+      renderAll();
+      toast(`Paiement ${ref} confirmé`);
+    }
+
+    function openRefundModal(ref) {
+      if (!requirePerm('finance.refund')) return;
+      openAdminModal(`Rembourser la transaction ${ref}`, `
+        <div class="form-row">
+          <label>Motif obligatoire du remboursement</label>
+          <textarea id="refundReasonInput" class="textarea" rows="3" required></textarea>
+        </div>
+        <button class="btn btn-danger" style="width:100%;" onclick="confirmRefund('${esc(ref)}')">Exécuter le remboursement</button>
+      `);
+    }
+
+    function confirmRefund(ref) {
+      const reason = document.getElementById('refundReasonInput').value.trim();
+      if (reason.length < 5) { toast('Motif obligatoire'); return; }
+      const t = state.transactions.find(x => x.ref === ref);
+      if (!t || t.status !== 'confirmed') {
+        toast('Remboursement impossible (déjà traité ou non confirmé)');
+        return;
+      }
+      t.status = 'refunded';
+      logAudit('PAYMENT_REFUNDED', t.ref, `confirmed → refunded (${fmtFcfa(t.amount)})`, `Motif: ${reason}`);
+      closeAdminModal();
+      renderAll();
+      toast(`Transaction ${ref} remboursée`);
+    }
+
+    function renderPricing() {
+      document.getElementById('servicesTableBody').innerHTML = state.services.map(s => `
+        <tr>
+          <td><strong>${esc(s.name)}</strong></td>
+          <td>${esc(s.zone)}</td>
+          <td><strong>${fmtFcfa(s.price)}</strong></td>
+          <td>${s.commissionPct}%</td>
+          <td><span class="badge ${s.active ? 'badge-green' : 'badge-neutral'}">${s.active ? 'Actif' : 'Inactif'}</span></td>
+          <td>
+            <button class="btn btn-secondary btn-sm" onclick="openEditPriceModal('${esc(s.id)}')">Modifier tarif</button>
+          </td>
+        </tr>
+      `).join('');
+
+      document.getElementById('pricingHistoryBody').innerHTML = state.pricingHistory.map(h => `
+        <tr>
+          <td>${esc(h.date)}</td>
+          <td><strong>${esc(h.service)}</strong></td>
+          <td>${esc(h.change)}</td>
+          <td>${esc(h.admin)}</td>
+        </tr>
+      `).join('');
+    }
+
+    function openEditPriceModal(srvId) {
+      if (!requirePerm('pricing.manage')) return;
+      const s = state.services.find(x => x.id === srvId);
+      openAdminModal(`Modifier le tarif — ${s.name}`, `
+        <p style="font-size:0.8rem;color:var(--text-muted);margin-bottom:10px;">
+          Cette modification s'appliquera uniquement aux nouvelles commandes (non rétroactive).
+        </p>
+        <div class="form-row"><label>Nouveau tarif (FCFA)</label><input id="editPriceVal" type="number" class="input" value="${s.price}" /></div>
+        <button class="btn btn-orange" style="width:100%;" onclick="savePriceEdit('${esc(s.id)}')">Enregistrer le tarif</button>
+      `);
+    }
+
+    function savePriceEdit(srvId) {
+      const val = Number(document.getElementById('editPriceVal').value);
+      if (val < 100) { toast('Tarif invalide'); return; }
+      const s = state.services.find(x => x.id === srvId);
+      const old = s.price;
+      s.price = val;
+      const diff = `${fmtFcfa(old)} → ${fmtFcfa(val)}`;
+      state.pricingHistory.unshift({ date: nowStr(), service: s.name, change: diff, admin: state.currentUser.name });
+      logAudit('PRICING_UPDATED', s.id, diff, 'Non rétroactif sur commandes confirmées');
+      closeAdminModal();
+      renderPricing();
+      toast('Tarif mis à jour et historisé');
+    }
+
+    function openNewServiceModal() {
+      if (!requirePerm('pricing.manage')) return;
+      openAdminModal('Créer un service de livraison', `
+        <div class="form-row"><label>Nom du service</label><input id="newSrvName" class="input" placeholder="Ex: Express Périphérie" /></div>
+        <div class="form-row"><label>Zone</label><input id="newSrvZone" class="input" placeholder="Ex: Tsévié / Baguida" /></div>
+        <div class="form-row"><label>Tarif (FCFA)</label><input id="newSrvPrice" type="number" class="input" value="2500" /></div>
+        <div class="form-row"><label>Commission plateforme (%)</label><input id="newSrvComm" type="number" class="input" value="15" /></div>
+        <button class="btn btn-orange" style="width:100%;" onclick="createService()">Créer</button>
+      `);
+    }
+
+    function createService() {
+      const name = document.getElementById('newSrvName').value.trim();
+      const zone = document.getElementById('newSrvZone').value.trim();
+      const price = Number(document.getElementById('newSrvPrice').value);
+      const comm = Number(document.getElementById('newSrvComm').value);
+      if (!name || price <= 0) { toast('Champs invalides'); return; }
+      const id = 'SRV-0' + (state.services.length + 1);
+      state.services.push({ id, name, zone: zone || 'Lomé', price, extraFee: 0, commissionPct: comm, active: true });
+      logAudit('SERVICE_CREATED', id, `${name} (${fmtFcfa(price)})`);
+      closeAdminModal();
+      renderPricing();
+    }
+
+    function renderTickets() {
+      document.getElementById('ticketsTableBody').innerHTML = state.tickets.map(t => `
+        <tr>
+          <td><strong>${esc(t.id)}</strong><div style="font-size:0.76rem;color:var(--text-muted);">${esc(t.subject)}</div></td>
+          <td>${esc(t.orderId)}</td>
+          <td>${esc(t.clientName)}<div style="font-size:0.74rem;color:var(--text-muted);">Livreur: ${esc(t.riderName)}</div></td>
+          <td><span class="badge ${t.priority === 'urgent' ? 'badge-red' : 'badge-amber'}">${esc(t.priority)}</span></td>
+          <td>${esc(t.assignee)}</td>
+          <td><span class="badge ${t.status === 'resolved' ? 'badge-green' : 'badge-red'}">${t.status === 'resolved' ? 'Résolu' : 'Ouvert'}</span></td>
+          <td>
+            ${t.status !== 'resolved' ? `<button class="btn btn-primary btn-sm" onclick="openResolveTicketModal('${esc(t.id)}')">Résoudre</button>` : `<span style="font-size:0.75rem;color:var(--green);">${esc(t.resolution)}</span>`}
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function openResolveTicketModal(ticketId) {
+      if (!requirePerm('tickets.manage')) return;
+      openAdminModal(`Résoudre le dossier ${ticketId}`, `
+        <div class="form-row"><label>Solution apportée</label><textarea id="ticketResInput" class="textarea" rows="3"></textarea></div>
+        <button class="btn btn-primary" style="width:100%;" onclick="confirmResolveTicket('${esc(ticketId)}')">Clôturer le dossier</button>
+      `);
+    }
+
+    function confirmResolveTicket(ticketId) {
+      const res = document.getElementById('ticketResInput').value.trim();
+      if (res.length < 5) { toast('Solution obligatoire'); return; }
+      const t = state.tickets.find(x => x.id === ticketId);
+      t.status = 'resolved';
+      t.resolution = res;
+      logAudit('TICKET_RESOLVED', t.id, res);
+      closeAdminModal();
+      renderAll();
+      toast(`Dossier ${ticketId} résolu`);
+    }
+
+    function openNewTicketModal() {
+      if (!requirePerm('tickets.manage')) return;
+      openAdminModal('Ouvrir une réclamation / incident', `
+        <div class="form-row"><label>Référence commande</label><input id="newTktOrder" class="input" placeholder="LP-2026-101" /></div>
+        <div class="form-row"><label>Objet de l'incident</label><input id="newTktSubj" class="input" placeholder="Décrivez l'incident..." /></div>
+        <div class="form-row"><label>Priorité</label><select id="newTktPrio" class="select"><option value="urgent">Urgente</option><option value="normal">Normale</option></select></div>
+        <button class="btn btn-orange" style="width:100%;" onclick="createTicket()">Enregistrer le dossier</button>
+      `);
+    }
+
+    function createTicket() {
+      const orderId = document.getElementById('newTktOrder').value.trim() || 'N/A';
+      const subject = document.getElementById('newTktSubj').value.trim();
+      const priority = document.getElementById('newTktPrio').value;
+      if (!subject) { toast('Objet requis'); return; }
+      const id = 'REC-0' + (state.tickets.length + 1);
+      state.tickets.unshift({ id, orderId, clientName: 'Client associé', riderName: 'Livreur associé', priority, assignee: state.currentUser.name, status: 'open', subject, notes: [], resolution: '' });
+      logAudit('TICKET_CREATED', id, subject);
+      closeAdminModal();
+      renderAll();
+    }
+
+    function renderNotifications() {
+      document.getElementById('notificationsTableBody').innerHTML = state.notifications.map(n => `
+        <tr>
+          <td>${esc(n.date)}</td>
+          <td><strong>${esc(n.target)}</strong></td>
+          <td>${esc(n.type)}</td>
+          <td>${esc(n.message)}</td>
+          <td>${esc(n.channel)}</td>
+          <td><span class="badge ${n.status === 'Envoyé' ? 'badge-green' : 'badge-red'}">${esc(n.status)}</span></td>
+        </tr>
+      `).join('');
+    }
+
+    function openSendNotifModal() {
+      if (!requirePerm('notifications.send')) return;
+      openAdminModal('Envoyer une notification', `
+        <div class="form-row"><label>Destinataire</label><input id="notifTarget" class="input" placeholder="Ex: Tous les livreurs actifs" /></div>
+        <div class="form-row"><label>Canal</label><select id="notifChannel" class="select"><option>WhatsApp</option><option>SMS</option><option>Interne Admin</option></select></div>
+        <div class="form-row"><label>Message</label><textarea id="notifMsg" class="textarea" rows="3"></textarea></div>
+        <button class="btn btn-orange" style="width:100%;" onclick="sendNotif()">Envoyer</button>
+      `);
+    }
+
+    function sendNotif() {
+      const target = document.getElementById('notifTarget').value.trim();
+      const channel = document.getElementById('notifChannel').value;
+      const message = document.getElementById('notifMsg').value.trim();
+      if (!target || !message) { toast('Champs requis'); return; }
+      state.notifications.unshift({ date: nowStr(), target, type: 'Administrative', message, channel, status: 'Envoyé' });
+      logAudit('NOTIFICATION_SENT', target, message);
+      closeAdminModal();
+      renderNotifications();
+      toast('Notification enregistrée');
+    }
+
+    function renderAlerts() {
+      const f = document.getElementById('alertFilter').value;
+      const list = state.alerts.filter(a => !f || a.status === f);
+      document.getElementById('alertsContainer').innerHTML = list.map(a => `
+        <div style="padding:14px;border:1px solid var(--border);border-radius:14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+          <div>
+            <span class="badge ${a.severity === 'high' ? 'badge-red' : 'badge-amber'}">${esc(a.category)}</span>
+            <strong style="margin-left:8px;">${esc(a.title)}</strong>
+            <div style="font-size:0.8rem;color:var(--text-muted);margin-top:3px;">${esc(a.detail)} · ${esc(a.date)}</div>
+          </div>
+          <div>
+            ${a.status === 'open'
+              ? `<button class="btn btn-primary btn-sm" onclick="resolveAlert('${esc(a.id)}')">Marquer comme traitée</button>`
+              : '<span class="badge badge-green">Traitée</span>'}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function resolveAlert(id) {
+      const a = state.alerts.find(x => x.id === id);
+      if (!a) return;
+      a.status = 'resolved';
+      logAudit('ALERT_RESOLVED', a.id, a.title);
+      renderAll();
+      toast('Alerte marquée comme traitée');
+    }
+
+    function renderAdmins() {
+      document.getElementById('adminsTableBody').innerHTML = state.admins.map(a => `
+        <tr>
+          <td><strong>${esc(a.name)}</strong><div style="font-size:0.74rem;color:var(--text-muted);">${esc(a.id)}</div></td>
+          <td>${esc(a.email)}</td>
+          <td><span class="badge badge-orange">${esc(ROLES[a.role]?.label || a.role)}</span></td>
+          <td><span class="badge badge-green">MFA Actif</span></td>
+          <td><span class="badge ${a.active ? 'badge-green' : 'badge-red'}">${a.active ? 'Actif' : 'Désactivé'}</span></td>
+          <td>
+            ${a.id !== state.currentUser?.id
+              ? `<button class="btn btn-secondary btn-sm" onclick="toggleAdminActive('${esc(a.id)}')">${a.active ? 'Désactiver & Révoquer' : 'Activer'}</button>`
+              : '<span style="font-size:0.75rem;color:var(--text-muted);">Session courante</span>'}
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function toggleAdminActive(adminId) {
+      if (!requirePerm('admins.manage')) return;
+      const a = state.admins.find(x => x.id === adminId);
+      if (!a || a.id === state.currentUser.id) return;
+      a.active = !a.active;
+      logAudit(a.active ? 'ADMIN_ENABLED' : 'ADMIN_DISABLED_REVOKED', a.email, `active=${a.active}`);
+      renderAdmins();
+      toast(`Compte ${a.email} mis à jour`);
+    }
+
+    function openNewAdminModal() {
+      if (!requirePerm('admins.manage')) return;
+      openAdminModal('Créer un compte administrateur', `
+        <div class="form-row"><label>Nom complet</label><input id="newAdmName" class="input" /></div>
+        <div class="form-row"><label>Email</label><input id="newAdmEmail" type="email" class="input" /></div>
+        <div class="form-row"><label>Rôle RBAC</label>
+          <select id="newAdmRole" class="select">
+            <option value="ops_admin">Administrateur opérationnel</option>
+            <option value="finance_manager">Responsable financier</option>
+            <option value="support_agent">Support client</option>
+            <option value="fleet_manager">Gestionnaire des livreurs</option>
+            <option value="super_admin">Super administrateur</option>
+          </select>
+        </div>
+        <button class="btn btn-orange" style="width:100%;" onclick="createAdmin()">Créer avec MFA obligatoire</button>
+      `);
+    }
+
+    function createAdmin() {
+      const name = document.getElementById('newAdmName').value.trim();
+      const email = document.getElementById('newAdmEmail').value.trim();
+      const role = document.getElementById('newAdmRole').value;
+      if (!name || !email) { toast('Nom et email requis'); return; }
+      const id = 'ADM-0' + (state.admins.length + 1);
+      state.admins.push({ id, name, email, role, mfa: true, active: true });
+      logAudit('ADMIN_CREATED', email, `Rôle attribué: ${ROLES[role].label}`);
+      closeAdminModal();
+      renderAdmins();
+    }
+
+    function renderAudit() {
+      document.getElementById('auditTableBody').innerHTML = state.auditLogs.map(l => `
+        <tr>
+          <td style="white-space:nowrap;">${esc(l.timestamp)}</td>
+          <td><strong>${esc(l.actor)}</strong></td>
+          <td><span class="badge badge-neutral">${esc(l.action)}</span></td>
+          <td>${esc(l.target)}</td>
+          <td>${esc(l.diff)}</td>
+          <td style="font-size:0.76rem;color:var(--text-muted);">${esc(l.meta)}</td>
+        </tr>
+      `).join('');
+    }
+
+    function renderBackups() {
+      document.getElementById('backupsTableBody').innerHTML = state.backups.map(b => `
+        <tr>
+          <td><strong>${esc(b.id)}</strong></td>
+          <td>${esc(b.date)}</td>
+          <td>${esc(b.scope)}</td>
+          <td>${esc(b.size)}</td>
+          <td><span class="badge badge-green">${esc(b.integrity)}</span></td>
+          <td>${esc(b.restoreTested)}</td>
+        </tr>
+      `).join('');
+    }
+
+    function triggerBackup() {
+      if (!requirePerm('backups.manage')) return;
+      const id = 'BKP-' + Date.now();
+      state.backups.unshift({ id, date: nowStr(), scope: 'Base + Documents KYC (Chiffré AES-256)', size: '415 Mo', integrity: 'SHA-256 OK', restoreTested: 'En attente de test' });
+      logAudit('BACKUP_CREATED', id, 'Sauvegarde manuelle déclenchée');
+      renderBackups();
+      toast('Sauvegarde créée et journalisée');
+    }
+
+    function simulateRestoreTest() {
+      if (!requirePerm('backups.manage')) return;
+      const today = new Date().toLocaleDateString('fr-FR');
+      document.getElementById('lastRestoreDate').textContent = today;
+      if (state.backups[0]) state.backups[0].restoreTested = `Oui (${today})`;
+      logAudit('BACKUP_RESTORE_TESTED', state.backups[0]?.id || 'N/A', `Restauration validée le ${today}`);
+      renderBackups();
+      toast('Test de restauration validé et journalisé');
+    }
+
+    function renderSettings() {
+      document.getElementById('setPlatformName').value = state.settings.platformName;
+      document.getElementById('setWhatsapp').value = state.settings.whatsapp;
+      document.getElementById('setEmail').value = state.settings.email;
+      document.getElementById('setAddress').value = state.settings.address;
+      document.getElementById('setHours').value = state.settings.hours;
+      document.getElementById('setSessionTimeout').value = state.settings.sessionTimeout;
+      document.getElementById('setZones').value = state.settings.zones;
+      document.getElementById('setPayments').value = state.settings.payments;
+    }
+
+    function saveSettings(e) {
+      e.preventDefault();
+      if (!requirePerm('settings.manage')) return;
+      state.settings.platformName = document.getElementById('setPlatformName').value;
+      state.settings.whatsapp = document.getElementById('setWhatsapp').value;
+      state.settings.email = document.getElementById('setEmail').value;
+      state.settings.address = document.getElementById('setAddress').value;
+      state.settings.hours = document.getElementById('setHours').value;
+      state.settings.sessionTimeout = Number(document.getElementById('setSessionTimeout').value) || 15;
+      state.settings.zones = document.getElementById('setZones').value;
+      state.settings.payments = document.getElementById('setPayments').value;
+      logAudit('SETTINGS_UPDATED', 'Paramètres généraux', 'Configuration mise à jour');
+      toast('Paramètres enregistrés et journalisés');
+    }
+
+    function renderReports() {
+      const types = [
+        ['Rapport des commandes', 'Statuts, délais, trajets et annulations', () => exportOrdersCsv()],
+        ['Rapport financier & commissions', 'Transactions confirmées, commissions et soldes', () => {
+          const rows = [['Ref', 'Commande', 'Canal', 'Montant', 'Commission', 'Part_Livreur', 'Statut'],
+            ...state.transactions.map(t => [t.ref, t.orderId, t.channel, t.amount, t.commission, t.riderShare, t.status])];
+          downloadCsv('livreurplus_finances.csv', rows);
+          logAudit('EXPORT_CSV', 'Rapport financier');
+        }],
+        ['Rapport performance livreurs', 'Courses livrées, notes et disponibilités', () => {
+          const rows = [['ID', 'Nom', 'Zone', 'Livrees', 'Note', 'Statut'],
+            ...state.riders.map(r => [r.id, r.name, r.zone, r.delivered, r.rating, r.status])];
+          downloadCsv('livreurplus_livreurs.csv', rows);
+          logAudit('EXPORT_CSV', 'Rapport livreurs');
+        }]
+      ];
+
+      document.getElementById('reportsCards').innerHTML = types.map(([title, desc], idx) => `
+        <div class="kpi-card" style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
+          <div>
+            <strong>${esc(title)}</strong>
+            <div style="font-size:0.8rem;color:var(--text-muted);margin-top:4px;">${esc(desc)}</div>
+          </div>
+          <button class="btn btn-secondary btn-sm" onclick="runReport(${idx})">Télécharger CSV</button>
+        </div>
+      `).join('');
+      window._reportActions = types.map(t => t[2]);
+    }
+
+    function runReport(idx) {
+      if (window._reportActions?.[idx]) window._reportActions[idx]();
+    }
+
+    function downloadCsv(filename, rows) {
+      const csv = rows.map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(';')).join('\n');
+      const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      a.click();
+    }
+
+    function renderAll() {
+      renderDashboard();
+      renderOrders();
+      renderRiders();
+      renderClients();
+      renderFinance();
+      renderPricing();
+      renderTickets();
+      renderNotifications();
+      renderAlerts();
+      renderAdmins();
+      renderAudit();
+      renderBackups();
+      renderSettings();
+      renderReports();
+      applyRbacUi();
+    }
+  </script>
+</body>
+</html>
