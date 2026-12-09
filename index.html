@@ -1305,7 +1305,7 @@
     /* ZE PRO group introduction */
     .group-section {
       padding: 48px 0 64px;
-      scroll-margin-top: 140px;
+      scroll-margin-top: 80px;
     }
 
     .group-card {
@@ -1537,29 +1537,38 @@
 
     @media (max-width: 640px) {
       header {
-        top: 10px;
-        padding: 0 10px;
+        top: 8px;
+        padding: 0 8px;
       }
       .nav-pill {
-        padding: 8px 12px;
-        flex-wrap: wrap;
-        justify-content: center;
-        border-radius: 20px;
+        padding: 5px 8px;
+        flex-wrap: nowrap;
+        gap: 6px;
+        border-radius: var(--radius-pill);
       }
       .logo {
-        margin: 0 auto;
+        flex: 0 0 auto;
+        margin: 0;
+      }
+      .logo img {
+        width: 68px;
       }
       .nav-links {
-        flex: 0 0 100%;
-        justify-content: center;
-        flex-wrap: wrap;
-        gap: 6px 16px;
+        flex: 1 1 auto;
+        min-width: 0;
+        justify-content: flex-end;
+        flex-wrap: nowrap;
+        gap: 4px;
       }
       .nav-links a {
-        font-size: 0.78rem;
+        font-size: 0.62rem;
+        white-space: nowrap;
+      }
+      .nav-links a.nav-link-about {
+        padding: 4px 7px;
       }
       .hero {
-        padding: 112px 0 52px;
+        padding: 88px 0 52px;
       }
       .hero-actions {
         flex-direction: column;
@@ -1618,6 +1627,28 @@
       .iphone-screen {
         min-height: 508px;
         border-radius: 28px;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .nav-pill {
+        gap: 8px;
+      }
+      .logo img {
+        width: 62px;
+      }
+      .nav-links {
+        flex: 0 1 auto;
+        display: grid;
+        grid-template-columns: repeat(2, max-content);
+        justify-content: end;
+        gap: 2px 8px;
+      }
+      .nav-links a {
+        font-size: 0.66rem;
+      }
+      .nav-links a.nav-link-about {
+        padding: 3px 7px;
       }
     }
   </style>
