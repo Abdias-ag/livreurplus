@@ -129,13 +129,16 @@
       box-shadow: var(--shadow-lg);
     }
     .logo {
-      font-size: 1.45rem;
-      font-weight: 800;
-      letter-spacing: -0.04em;
-      color: var(--text-dark);
       text-decoration: none;
+      display: inline-flex;
+      align-items: center;
     }
-    .logo span { color: var(--accent-orange); }
+    .logo img {
+      display: block;
+      width: 130px;
+      max-width: 100%;
+      height: auto;
+    }
     .demo-banner {
       background: var(--amber-soft);
       border: 1px solid rgba(217,119,6,0.25);
@@ -170,7 +173,8 @@
       overflow-y: auto;
       z-index: 50;
     }
-    .sidebar .logo { color: #fff; display: block; margin-bottom: 6px; padding: 0 10px; }
+    .sidebar .logo { display: block; margin-bottom: 6px; padding: 0 10px; }
+    .sidebar .logo img { width: 118px; }
     .sidebar-sub { font-size: 0.72rem; color: #9CA3AF; padding: 0 10px 16px; border-bottom: 1px solid rgba(255,255,255,0.08); margin-bottom: 14px; }
     .nav-group-label {
       font-size: 0.68rem;
@@ -445,7 +449,6 @@
       scrollbar-width: thin;
       scrollbar-color: #555 #171717;
     }
-    .sidebar .logo { font-size: 1.28rem; }
     .nav-group-label { padding-top: 13px; font-size: .64rem; }
     .nav-item { padding: 9px 10px; font-size: .8rem; border-radius: 9px; }
 
@@ -648,7 +651,7 @@
   <div id="authScreen" class="auth-screen">
     <div class="auth-card">
       <div style="display:flex;justify-content:space-between;align-items:center;">
-        <span class="logo">Livreur<span>+</span> TOGO</span>
+        <span class="logo"><img src="ze.png" alt="ZE PRO"></span>
         <span class="badge badge-orange">Admin Sécurisé</span>
       </div>
       <h1 style="font-size:1.45rem;font-weight:800;margin-top:14px;">Connexion <span class="serif-italic">opérations</span></h1>
@@ -695,7 +698,7 @@
   <div id="adminShell" class="admin-shell">
     <aside class="sidebar" id="sidebar">
       <div class="sidebar-brand">
-        <a href="index.html" class="logo">Livreur<span>+</span> TOGO</a>
+        <a href="index.html" class="logo"><img src="ze.png" alt="ZE PRO"></a>
         <div class="sidebar-sub">Centre de contrôle · Lomé</div>
       </div>
 
