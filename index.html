@@ -280,6 +280,10 @@
       align-items: center;
     }
 
+    .nav-toggle {
+      display: none;
+    }
+
     .nav-links a {
       text-decoration: none;
       color: var(--text-muted);
@@ -1541,6 +1545,7 @@
         padding: 0 8px;
       }
       .nav-pill {
+        position: relative;
         padding: 5px 8px;
         flex-wrap: nowrap;
         gap: 6px;
@@ -1553,22 +1558,71 @@
       .logo img {
         width: 68px;
       }
+      .nav-toggle {
+        display: inline-flex;
+        flex: 0 0 auto;
+        align-items: center;
+        justify-content: center;
+        width: 34px;
+        height: 34px;
+        padding: 0;
+        border: 0;
+        border-radius: 50%;
+        background: var(--accent-orange);
+        color: #FFFFFF;
+        cursor: pointer;
+      }
+      .nav-toggle:hover,
+      .nav-toggle:focus-visible {
+        background: var(--accent-orange-hover);
+      }
+      .nav-toggle svg {
+        width: 19px;
+        height: 19px;
+      }
+      .nav-toggle .menu-icon-close {
+        display: none;
+      }
+      .nav-toggle[aria-expanded="true"] .menu-icon-open {
+        display: none;
+      }
+      .nav-toggle[aria-expanded="true"] .menu-icon-close {
+        display: block;
+      }
       .nav-links {
-        flex: 1 1 auto;
-        min-width: 0;
-        justify-content: flex-end;
-        flex-wrap: nowrap;
+        display: none;
+        position: absolute;
+        top: calc(100% + 8px);
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: stretch;
         gap: 4px;
+        padding: 8px;
+        border: 1px solid var(--border-light);
+        border-radius: 18px;
+        background: #FFFFFF;
+        box-shadow: var(--shadow-lg);
+      }
+      .nav-links.is-open {
+        display: flex;
       }
       .nav-links a {
-        font-size: 0.62rem;
-        white-space: nowrap;
+        padding: 9px 10px;
+        border-radius: 10px;
+        font-size: 0.82rem;
       }
       .nav-links a.nav-link-about {
-        padding: 4px 7px;
+        padding: 9px 10px;
       }
       .hero {
         padding: 88px 0 52px;
+      }
+      .hero h1 {
+        font-size: clamp(1.8rem, 8vw, 2.7rem);
+      }
+      .hero p {
+        font-size: 0.92rem;
       }
       .hero-actions {
         flex-direction: column;
@@ -1576,11 +1630,157 @@
       }
       .hero-actions .btn {
         width: 100%;
+        padding: 11px 16px;
+        font-size: 0.86rem;
       }
       .steps-section {
-        margin: 0 10px;
-        border-radius: 24px;
-        padding: 40px 0;
+        margin: 0 8px;
+        border-radius: 20px;
+        padding: 28px 0;
+      }
+      .section-pad {
+        padding: 38px 0 46px;
+      }
+      .section-header {
+        margin-bottom: 24px;
+      }
+      .section-header h2,
+      .stats-section h2 {
+        font-size: clamp(1.45rem, 6vw, 2rem);
+      }
+      .section-header p {
+        font-size: 0.88rem;
+      }
+      .group-section {
+        padding: 28px 0 38px;
+      }
+      .group-card {
+        gap: 18px;
+        padding: 22px 18px;
+        border-radius: 20px;
+      }
+      .group-card h2 {
+        font-size: 1.65rem;
+      }
+      .group-card p,
+      .group-motto,
+      .group-brand-card p,
+      .group-brand-services {
+        font-size: 0.86rem;
+      }
+      .group-brand-card {
+        padding: 18px;
+      }
+      .showcase-grid,
+      .cod-box {
+        gap: 20px;
+        padding: 22px 16px;
+        border-radius: 22px;
+      }
+      .showcase-info h2 {
+        font-size: 1.7rem;
+        margin-bottom: 16px;
+      }
+      .phone-tab {
+        padding: 12px;
+        gap: 10px;
+      }
+      .tab-title {
+        font-size: 0.84rem;
+      }
+      .stats-section {
+        padding: 34px 0;
+      }
+      .stats-grid,
+      .steps-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .stat-card {
+        padding: 16px 12px;
+        border-radius: 16px;
+      }
+      .stat-number {
+        font-size: 1.55rem;
+      }
+      .stat-label {
+        font-size: 0.78rem;
+      }
+      .compare-grid,
+      .bento-grid,
+      .catalog-grid {
+        gap: 12px;
+      }
+      .compare-card,
+      .bento-card,
+      .item-card {
+        padding: 18px 15px;
+        border-radius: 18px;
+      }
+      .compare-card h3,
+      .bento-card h3 {
+        font-size: 1.05rem;
+        margin-bottom: 12px;
+      }
+      .compare-list {
+        gap: 10px;
+      }
+      .compare-list li,
+      .bento-card p,
+      .item-desc {
+        font-size: 0.84rem;
+      }
+      .bento-card h3 {
+        margin-bottom: 6px;
+      }
+      .item-card h3,
+      .item-price {
+        font-size: 1.05rem;
+      }
+      .item-desc {
+        margin-bottom: 10px;
+      }
+      .steps-grid {
+        margin-top: 20px;
+      }
+      .step-card {
+        padding: 15px 13px;
+        border-radius: 16px;
+      }
+      .step-card h3 {
+        font-size: 0.9rem;
+      }
+      .step-card p {
+        font-size: 0.78rem !important;
+      }
+      .step-num {
+        width: 27px;
+        height: 27px;
+        margin-bottom: 9px;
+        font-size: 0.78rem;
+      }
+      .live-pill {
+        font-size: 0.62rem;
+        padding: 4px 7px;
+      }
+      .checkout-widget {
+        padding: 16px;
+        border-radius: 18px;
+      }
+      .filter-bar {
+        gap: 6px;
+        margin-bottom: 18px;
+      }
+      .filter-btn {
+        padding: 7px 11px;
+        font-size: 0.76rem;
+      }
+      .final-cta {
+        padding: 34px 18px;
+        border-radius: 22px;
+      }
+      .final-cta h2 {
+        font-size: 1.65rem;
       }
       .wide-map-container {
         height: 185px;
@@ -1613,11 +1813,8 @@
     }
 
     @media (max-width: 480px) {
-      .stats-grid, .steps-grid, .footer-grid {
+      .footer-grid {
         grid-template-columns: 1fr;
-      }
-      .compare-card, .bento-card, .item-card {
-        padding: 22px 18px;
       }
       .iphone-frame {
         max-width: 286px;
@@ -1631,24 +1828,17 @@
     }
 
     @media (max-width: 380px) {
-      .nav-pill {
-        gap: 8px;
+      .group-card {
+        padding: 18px 15px;
       }
-      .logo img {
-        width: 62px;
+      .step-card {
+        padding: 13px 11px;
       }
-      .nav-links {
-        flex: 0 1 auto;
-        display: grid;
-        grid-template-columns: repeat(2, max-content);
-        justify-content: end;
-        gap: 2px 8px;
+      .step-card h3 {
+        font-size: 0.84rem;
       }
-      .nav-links a {
-        font-size: 0.66rem;
-      }
-      .nav-links a.nav-link-about {
-        padding: 3px 7px;
+      .step-card p {
+        font-size: 0.74rem !important;
       }
     }
   </style>
@@ -1695,7 +1885,15 @@
   <header>
     <div class="nav-pill">
       <a href="#" class="logo"><img src="ze.png" alt="ZE PRO"></a>
-      <nav class="nav-links">
+      <button class="nav-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="primary-navigation">
+        <svg class="menu-icon-open" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <svg class="menu-icon-close" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+      <nav class="nav-links" id="primary-navigation">
         <a href="#services">Nos services</a>
         <a href="#comment">Nos solutions</a>
         <a href="#expertises">Nos filières</a>
@@ -2303,6 +2501,34 @@
     const phraseEl = document.getElementById('animated-phrase');
     const phrases = ['CONNECTONS LES TERRITOIRES', 'SIMPLIFIONS LES ECHANGES', 'CONSTRUISONS LA LOGISTIQUE DE DEMAIN'];
     let phraseIndex = 0;
+
+    const navToggle = document.querySelector('.nav-toggle');
+    const primaryNavigation = document.getElementById('primary-navigation');
+
+    function closeMobileNavigation() {
+      navToggle.setAttribute('aria-expanded', 'false');
+      navToggle.setAttribute('aria-label', 'Ouvrir le menu');
+      primaryNavigation.classList.remove('is-open');
+    }
+
+    navToggle.addEventListener('click', () => {
+      const isExpanded = navToggle.getAttribute('aria-expanded') === 'true';
+      navToggle.setAttribute('aria-expanded', String(!isExpanded));
+      navToggle.setAttribute('aria-label', isExpanded ? 'Ouvrir le menu' : 'Fermer le menu');
+      primaryNavigation.classList.toggle('is-open', !isExpanded);
+    });
+
+    primaryNavigation.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', closeMobileNavigation);
+    });
+
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') closeMobileNavigation();
+    });
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 640) closeMobileNavigation();
+    });
 
     window.setInterval(() => {
       phraseEl.classList.add('is-changing');
