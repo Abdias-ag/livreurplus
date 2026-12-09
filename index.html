@@ -3,21 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ZEMPRO — Groupe de transport et de logistique intelligente</title>
+  <title>LivreurPlus Togo — Livraison Express & Courses à Lomé</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-cream: #FDF8F3;
-      --bg-sand: #F6EDE4;
+      --bg-cream: #FFFFFF;
+      --bg-sand: #FFFFFF;
       --bg-card: #FFFFFF;
       --text-dark: #141413;
       --text-muted: #5C5852;
-      --accent-orange: #E85D04;
-      --accent-orange-hover: #D05000;
-      --accent-soft: #FFE8D6;
-      --accent-ring: rgba(232, 93, 4, 0.14);
+      --brand-orange: #F15A24;
+      --accent-orange: #075CE5;
+      --accent-orange-hover: #0647B8;
+      --accent-soft: #EAF1FF;
+      --accent-ring: rgba(7, 92, 229, 0.14);
       --accent-green: #16A34A;
       --border-light: rgba(20, 20, 19, 0.08);
       --shadow-sm: 0 4px 20px rgba(20, 20, 19, 0.04);
@@ -61,7 +62,7 @@
       justify-content: center;
       gap: 22px;
       padding: 20px;
-      background: radial-gradient(circle at 50% 45%, rgba(232, 93, 4, 0.12), transparent 65%), #FDF8F3;
+      background: #FFFFFF;
       color: #141413;
       transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.65s ease, transform 0.65s ease;
     }
@@ -101,7 +102,7 @@
       width: min(82vw, 290px);
       height: 54px;
       overflow: hidden;
-      border-bottom: 2px dashed rgba(232, 93, 4, 0.35);
+      border-bottom: 2px dashed rgba(7, 92, 229, 0.35);
     }
 
     .lp-launch__moto {
@@ -119,7 +120,7 @@
       left: -40px;
       width: 32px;
       height: 2px;
-      background: linear-gradient(90deg, transparent, #E85D04);
+      background: linear-gradient(90deg, transparent, #075CE5);
       border-radius: 2px;
       animation: motoDash 1.9s cubic-bezier(0.45, 0.05, 0.55, 0.95) forwards;
     }
@@ -130,7 +131,7 @@
       height: 3.5px;
       overflow: hidden;
       border-radius: 4px;
-      background: rgba(232, 93, 4, 0.18);
+      background: rgba(7, 92, 229, 0.18);
     }
 
     .lp-launch__progress::after {
@@ -139,7 +140,7 @@
       inset: 0;
       width: 45%;
       border-radius: inherit;
-      background: #E85D04;
+      background: #075CE5;
       animation: lpLaunchProgress 1.2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
     }
 
@@ -167,7 +168,7 @@
       font-family: 'Instrument Serif', Georgia, serif;
       font-style: italic;
       font-weight: 400;
-      color: var(--accent-orange);
+      color: var(--brand-orange);
     }
 
     .container {
@@ -211,26 +212,26 @@
     }
 
     .btn-primary {
-      background: var(--text-dark);
+      background: var(--accent-orange);
       color: #FFFFFF;
       box-shadow: 0 8px 20px rgba(20, 20, 19, 0.15);
     }
 
     .btn-primary:hover {
-      background: var(--accent-orange);
+      background: var(--accent-orange-hover);
       transform: translateY(-2px);
-      box-shadow: 0 12px 26px rgba(232, 93, 4, 0.28);
+      box-shadow: 0 12px 26px rgba(7, 92, 229, 0.28);
     }
 
     .btn-secondary {
-      background: #FFFFFF;
-      color: var(--text-dark);
-      border: 1.5px solid var(--border-light);
+      background: var(--accent-orange);
+      color: #FFFFFF;
+      border: 1.5px solid var(--accent-orange);
     }
 
     .btn-secondary:hover {
-      border-color: var(--text-dark);
-      background: rgba(20, 20, 19, 0.03);
+      border-color: var(--accent-orange-hover);
+      background: var(--accent-orange-hover);
     }
 
     /* Navbar */
@@ -287,20 +288,24 @@
       transition: color 0.2s;
     }
 
-    .nav-links a:hover {
-      color: var(--text-dark);
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--accent-orange);
     }
 
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
+    .nav-links a.nav-link-about {
+      padding: 8px 14px;
+      border: 1px solid var(--accent-orange);
+      border-radius: var(--radius-pill);
+      color: #FFFFFF;
+      background: var(--accent-orange);
     }
 
-    .nav-cta {
-      padding: 9px 16px;
-      font-size: 0.84rem;
-      white-space: nowrap;
+    .nav-links a.nav-link-about:hover,
+    .nav-links a.nav-link-about:focus-visible {
+      color: #FFFFFF;
+      background: var(--accent-orange);
+      border-color: var(--accent-orange);
     }
 
     /* Hero */
@@ -318,7 +323,7 @@
       transform: translateX(-50%);
       width: min(780px, 100vw);
       height: 420px;
-      background: radial-gradient(circle, rgba(232, 93, 4, 0.14) 0%, rgba(253, 248, 243, 0) 70%);
+      background: none;
       z-index: -1;
       pointer-events: none;
     }
@@ -365,11 +370,13 @@
       display: inline-block;
     }
 
-    .char-anim {
-      display: inline-block;
+    #animated-phrase {
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    #animated-phrase.is-changing {
       opacity: 0;
-      transform: translateY(18px);
-      animation: charReveal 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      transform: translateY(12px);
     }
 
     .hero p {
@@ -418,8 +425,8 @@
 
     .phone-tab {
       text-align: left;
-      background: rgba(255, 255, 255, 0.6);
-      border: 1.5px solid transparent;
+      background: var(--accent-orange);
+      border: 1.5px solid var(--accent-orange);
       padding: 16px 18px;
       border-radius: var(--radius-md);
       cursor: pointer;
@@ -429,26 +436,27 @@
       gap: 14px;
       font-family: inherit;
       width: 100%;
+      color: #FFFFFF;
     }
 
-    .phone-tab:hover { background: #FFFFFF; }
+    .phone-tab:hover { background: var(--accent-orange-hover); }
     .phone-tab.active {
-      background: #FFFFFF;
-      border-color: var(--accent-orange);
-      box-shadow: var(--shadow-sm);
+      background: var(--accent-orange-hover);
+      border-color: var(--accent-orange-hover);
+      box-shadow: 0 8px 20px rgba(7, 92, 229, 0.2);
     }
 
     .tab-num {
       font-weight: 800;
       font-size: 0.9rem;
-      color: var(--accent-orange);
+      color: #FFFFFF;
       flex-shrink: 0;
     }
 
     .tab-title {
       font-weight: 700;
       font-size: 0.98rem;
-      color: var(--text-dark);
+      color: #FFFFFF;
     }
 
     .phone-stage {
@@ -462,7 +470,7 @@
       position: absolute;
       width: 260px;
       height: 260px;
-      background: rgba(232, 93, 4, 0.16);
+      background: rgba(7, 92, 229, 0.16);
       border-radius: 50%;
       filter: blur(40px);
       top: 50%;
@@ -519,7 +527,7 @@
       position: relative;
       width: 100%;
       height: 205px;
-      background: #F4EFE6;
+      background: #FFFFFF;
       border-radius: 16px;
       overflow: hidden;
       border: 1px solid rgba(20, 20, 19, 0.08);
@@ -592,8 +600,8 @@
     .bottle {
       width: 60px;
       height: 62px;
-      background: linear-gradient(180deg, #2D180A, #180E07);
-      border: 1px solid #E85D04;
+      background: linear-gradient(180deg, #123C87, #09224D);
+      border: 1px solid #075CE5;
       border-radius: 10px;
       display: flex;
       align-items: center;
@@ -635,6 +643,7 @@
       padding: 24px;
       margin-bottom: 32px;
       box-shadow: var(--shadow-sm);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
       display: grid;
       grid-template-columns: 1.2fr 0.8fr;
       gap: 24px;
@@ -645,7 +654,7 @@
       position: relative;
       width: 100%;
       height: 230px;
-      background: #F4EFE6;
+      background: #FFFFFF;
       border-radius: 18px;
       overflow: hidden;
       border: 1px solid rgba(20, 20, 19, 0.08);
@@ -694,6 +703,7 @@
       border-radius: var(--radius-lg);
       padding: 26px 18px;
       box-shadow: var(--shadow-sm);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
     }
 
     .stat-number {
@@ -791,10 +801,11 @@
       border-radius: 26px;
       padding: 32px;
       border: 1px solid var(--border-light);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
     }
 
     .compare-card.old {
-      background: #F4EFEA;
+      background: #FFFFFF;
       color: var(--text-muted);
     }
 
@@ -866,7 +877,7 @@
       border: 1px solid var(--border-light);
       border-radius: 24px;
       padding: 28px;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease, background 0.3s ease;
     }
 
     .bento-card:hover {
@@ -905,13 +916,13 @@
     }
 
     .filter-btn {
-      background: #FFFFFF;
-      border: 1px solid var(--border-light);
+      background: var(--accent-orange);
+      border: 1px solid var(--accent-orange);
       padding: 9px 16px;
       border-radius: var(--radius-pill);
       font-size: 0.85rem;
       font-weight: 700;
-      color: var(--text-muted);
+      color: #FFFFFF;
       cursor: pointer;
       transition: all 0.2s ease;
       font-family: inherit;
@@ -919,9 +930,9 @@
 
     .filter-btn.active,
     .filter-btn:hover {
-      background: var(--text-dark);
+      background: var(--accent-orange-hover);
       color: #FFFFFF;
-      border-color: var(--text-dark);
+      border-color: var(--accent-orange-hover);
     }
 
     .catalog-grid {
@@ -939,7 +950,7 @@
       flex-direction: column;
       justify-content: space-between;
       box-shadow: var(--shadow-sm);
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, background 0.25s ease;
     }
 
     .item-card:hover {
@@ -998,24 +1009,38 @@
     }
 
     .step-card {
-      background: #FFFFFF;
+      background: var(--brand-orange);
       border-radius: 20px;
       padding: 24px 20px;
-      border: 1px solid var(--border-light);
+      border: 1px solid var(--brand-orange);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
     }
+
+    .step-card h3 { color: #FFFFFF; }
 
     .step-num {
       width: 32px;
       height: 32px;
       border-radius: 50%;
-      background: var(--text-dark);
-      color: #fff;
+      background: #FFFFFF;
+      color: var(--brand-orange);
       font-weight: 800;
       font-size: 0.88rem;
       display: flex;
       align-items: center;
       justify-content: center;
       margin-bottom: 14px;
+      transition: color 0.25s ease;
+    }
+
+    .steps-grid .step-card:hover {
+      background: var(--accent-orange);
+      border-color: var(--accent-orange);
+      box-shadow: 0 12px 28px rgba(7, 92, 229, 0.24);
+    }
+
+    .step-card:hover .step-num {
+      color: var(--accent-orange);
     }
 
     .live-pill {
@@ -1023,8 +1048,8 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 6px;
-      background: #DCFCE7;
-      color: #15803D;
+      background: #FFFFFF;
+      color: var(--brand-orange);
       font-size: 0.72rem;
       font-weight: 700;
       padding: 4px 10px;
@@ -1035,7 +1060,7 @@
     .live-dot {
       width: 7px;
       height: 7px;
-      background: #16A34A;
+      background: var(--brand-orange);
       border-radius: 50%;
       animation: pulseDot 1.6s infinite;
       flex-shrink: 0;
@@ -1051,6 +1076,7 @@
       border: 1px solid var(--border-light);
       border-radius: 30px;
       padding: 44px;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
       box-shadow: var(--shadow-sm);
     }
 
@@ -1060,6 +1086,34 @@
       border-radius: 22px;
       padding: 22px;
       width: 100%;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    }
+
+    .stat-card:hover,
+    .compare-card:hover,
+    .bento-card:hover,
+    .item-card:hover,
+    .step-card:hover,
+    .live-map-banner:hover,
+    .cod-box:hover,
+    .checkout-widget:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent-orange);
+      box-shadow: 0 12px 28px rgba(7, 92, 229, 0.18);
+    }
+
+    .modal-close {
+      display: grid;
+      place-items: center;
+      width: 32px;
+      height: 32px;
+      border: 0;
+      border-radius: 50%;
+      background: var(--accent-orange);
+      color: #FFFFFF;
+      font-size: 1.5rem;
+      line-height: 1;
+      cursor: pointer;
     }
 
     .pay-option {
@@ -1072,9 +1126,14 @@
       transition: all 0.25s ease;
     }
 
+    .pay-option:hover {
+      border-color: var(--accent-orange);
+      background: var(--accent-soft);
+    }
+
     .pay-option.selected {
       border-color: var(--accent-orange);
-      background: #FFFBF7;
+      background: var(--accent-soft);
     }
 
     .quick-input {
@@ -1120,7 +1179,7 @@
       top: 55px;
       transform: translateX(-50%) rotate(0deg);
       border-radius: 50%;
-      border: 1.5px dashed rgba(232, 93, 4, 0.35);
+      border: 1.5px dashed rgba(7, 92, 229, 0.35);
       animation: orbitSpin 36s linear infinite;
     }
 
@@ -1161,7 +1220,7 @@
     .orbit-node-inner:hover,
     .orbit-node-inner.active {
       border-color: var(--accent-orange);
-      box-shadow: 0 12px 28px rgba(232, 93, 4, 0.24);
+      box-shadow: 0 12px 28px rgba(7, 92, 229, 0.24);
       transform: scale(1.12);
     }
 
@@ -1178,7 +1237,7 @@
       top: 175px;
       transform: translateX(-50%);
       border-radius: 50%;
-      border-top: 1.5px solid rgba(232, 93, 4, 0.22);
+      border-top: 1.5px solid rgba(7, 92, 229, 0.22);
       pointer-events: none;
     }
 
@@ -1214,7 +1273,7 @@
 
     /* Final CTA */
     .final-cta {
-      background: #141413;
+      background: var(--accent-orange);
       color: #FFFFFF;
       border-radius: 30px;
       padding: 56px 24px;
@@ -1231,8 +1290,106 @@
       line-height: 1.12;
     }
 
-    .final-cta .btn-primary { background: var(--accent-orange); }
-    .final-cta .btn-primary:hover { background: #FF6B0A; }
+    .final-cta p { color: #EAF1FF !important; }
+    .final-cta .btn-primary,
+    .final-cta .btn-secondary {
+      background: var(--accent-orange-hover);
+      border-color: #FFFFFF;
+    }
+    .final-cta .btn-primary:hover,
+    .final-cta .btn-secondary:hover {
+      background: #043A96;
+      border-color: #FFFFFF;
+    }
+
+    /* ZE PRO group introduction */
+    .group-section {
+      padding: 48px 0 64px;
+      scroll-margin-top: 140px;
+    }
+
+    .group-card {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 36px;
+      align-items: center;
+      padding: clamp(26px, 5vw, 52px);
+      border-radius: var(--radius-lg);
+      background: #12304F;
+      color: #FFFFFF;
+    }
+
+    .group-card .bracket-tag {
+      color: #DCE8F5;
+    }
+
+    .group-card h2 {
+      margin-bottom: 14px;
+      font-size: clamp(1.9rem, 4vw, 3rem);
+      line-height: 1.08;
+    }
+
+    .group-card h2 .group-name {
+      display: block;
+      margin-bottom: 10px;
+      color: #FFFFFF;
+      font-size: 0.7em;
+      letter-spacing: 0.02em;
+    }
+
+    .group-card p {
+      color: #DCE8F5;
+    }
+
+    .group-motto {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.24);
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    .group-brand-card {
+      padding: 28px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .group-brand-tag {
+      display: inline-block;
+      margin-bottom: 12px;
+      color: #FDBA74;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .group-brand-card h3 {
+      margin-bottom: 8px;
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      color: #FFFFFF;
+    }
+
+    .group-brand-card p {
+      margin-bottom: 14px;
+    }
+
+    .group-brand-services {
+      margin-bottom: 20px;
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    .group-brand-card .btn {
+      background: var(--accent-orange);
+      color: #FFFFFF;
+    }
+
+    .group-brand-card .btn:hover {
+      background: var(--accent-orange-hover);
+    }
 
     /* Modal */
     .modal-backdrop {
@@ -1286,6 +1443,18 @@
       margin-bottom: 36px;
     }
 
+    .footer-group-title {
+      margin: 8px 0 10px;
+      color: var(--text-dark);
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+
+    .footer-group-note {
+      margin-bottom: 12px;
+      color: var(--text-muted);
+    }
+
     .footer-col h4 {
       color: var(--text-dark);
       font-weight: 700;
@@ -1311,10 +1480,6 @@
     .reveal.visible {
       opacity: 1;
       transform: translateY(0);
-    }
-
-    @keyframes charReveal {
-      to { opacity: 1; transform: translateY(0); }
     }
 
     @keyframes fadeDown {
@@ -1364,9 +1529,9 @@
       .showcase-grid, .compare-grid, .bento-grid, .cod-box, .catalog-grid, .live-map-banner {
         grid-template-columns: 1fr;
       }
+      .group-card { grid-template-columns: 1fr; }
       .stats-grid, .steps-grid { grid-template-columns: repeat(2, 1fr); }
       .footer-grid { grid-template-columns: 1fr 1fr; }
-      .nav-links { display: none; }
       .showcase-grid, .cod-box { padding: 32px 22px; }
     }
 
@@ -1377,12 +1542,20 @@
       }
       .nav-pill {
         padding: 8px 12px;
+        flex-wrap: wrap;
+        justify-content: center;
+        border-radius: 20px;
       }
-      .nav-actions .btn-secondary {
-        display: none;
+      .logo {
+        margin: 0 auto;
       }
-      .nav-cta {
-        padding: 8px 14px;
+      .nav-links {
+        flex: 0 0 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 6px 16px;
+      }
+      .nav-links a {
         font-size: 0.78rem;
       }
       .hero {
@@ -1457,7 +1630,7 @@
   <div id="livreurplus-boot" class="lp-launch" role="status" aria-label="LivreurPlus Togo">
     <div class="lp-launch__brand">
       <div class="lp-launch__wordmark"><img src="ze.png" alt="ZE PRO"></div>
-      <div class="lp-launch__sub">Groupe de transport et de logistique intelligente</div>
+      <div class="lp-launch__sub">TOGO · LOMÉ EXPRESS</div>
     </div>
 
     <div class="lp-launch__road" aria-hidden="true">
@@ -1472,9 +1645,9 @@
         <path d="M32 38L42 29H54L62 38" fill="#141413"/>
         <polygon points="69,24 88,19 88,30" fill="url(#headlightGrad)" opacity="0.7"/>
         <circle cx="23" cy="43" r="10.5" fill="#141413"/>
-        <circle cx="23" cy="43" r="4.5" fill="#FDF8F3"/>
+        <circle cx="23" cy="43" r="4.5" fill="#FFFFFF"/>
         <circle cx="69" cy="43" r="10.5" fill="#141413"/>
-        <circle cx="69" cy="43" r="4.5" fill="#FDF8F3"/>
+        <circle cx="69" cy="43" r="4.5" fill="#FFFFFF"/>
         <defs>
           <linearGradient id="headlightGrad" x1="69" y1="24" x2="88" y2="24" gradientUnits="userSpaceOnUse">
             <stop stop-color="#E85D04"/>
@@ -1492,15 +1665,11 @@
     <div class="nav-pill">
       <a href="#" class="logo"><img src="ze.png" alt="ZE PRO"></a>
       <nav class="nav-links">
-        <a href="#services">Tarifs & Formules</a>
-        <a href="#pourquoi">Pourquoi nous</a>
-        <a href="#expertises">Services</a>
-        <a href="#paiements">Paiements</a>
+        <a href="#services">Nos services</a>
+        <a href="#comment">Nos solutions</a>
+        <a href="#expertises">Nos filières</a>
+        <a href="#zempro" class="nav-link-about">À propos</a>
       </nav>
-      <div class="nav-actions">
-        <button class="btn btn-secondary nav-cta" onclick="openModal('Devenir Partenaire ZEMPRO')">Devenir partenaire</button>
-        <a href="#commander" class="btn btn-primary nav-cta">Commander</a>
-      </div>
     </div>
   </header>
 
@@ -1513,12 +1682,12 @@
       </div>
 
       <h1>
-        Vos colis, plis et commandes livrés à Lomé, <br>
-        <span class="serif-italic" id="animated-phrase">en express.</span>
+        NOUS CONNECTONS LES<br>
+        <span class="serif-italic" id="animated-phrase" aria-live="polite" aria-atomic="true">PERSONNES</span>
       </h1>
 
       <p>
-        ZEMPRO  assure la prise en charge rapide de vos commandes, colis, documents et livraisons partenaires pour restaurants, boutiques et sites e-commerce dans tous les quartiers de Lomé.
+       Nous développons des solutions innovantes de transport, de mobilité et de logistique intelligente pour faciliter les échanges et construire les infrastructures de demain.
       </p>
 
       <div class="hero-actions">
@@ -1528,12 +1697,35 @@
     </div>
   </section>
 
+  <!-- ZE PRO Group & LivreurPlus brand -->
+  <section class="group-section reveal" id="zempro">
+    <div class="container">
+      <div class="group-card">
+        <div>
+          <span class="bracket-tag">[ Le groupe derrière Livreurplus ]</span>
+          <h2><span class="group-name">ZEMPRO</span>Le groupe de transport et de logistique intelligente.</h2>
+          <p>
+            Nous développons des solutions innovantes pour faciliter le transport, la mobilité et la circulation des marchandises, tout en connectant les personnes, les entreprises et les marchés.
+          </p>
+          <div class="group-motto">Innovation · Mobilité · Transport · Logistique</div>
+        </div>
+        <div class="group-brand-card">
+          <span class="group-brand-tag">Une marque de ZEMPRO</span>
+          <h3>Livreurplus</h3>
+          <p>Une solution de logistique et de livraison qui accompagne les particuliers, les commerçants et les entreprises dans la gestion de leurs opérations.</p>
+          <div class="group-brand-services">Collecte · Stockage · Livraison · Expédition</div>
+          <a href="#services" class="btn">Découvrir nos services</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Interactive Mobile Showcase avec Fausse Carte Maps & Moto animée -->
   <section class="phone-showcase reveal">
     <div class="container">
       <div class="showcase-grid">
         <div class="showcase-info">
-          <span class="bracket-tag">[ ZEMPRO TOGO sur WhatsApp & Mobile ]</span>
+          <span class="bracket-tag">[ Livreur+ TOGO sur WhatsApp & Mobile ]</span>
           <h2>Votre coursier à Lomé <br><span class="serif-italic">en temps réel.</span></h2>
 
           <div class="phone-tabs">
@@ -1558,12 +1750,12 @@
               <div class="screen-view active" id="screen-dashboard">
                 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
                   <strong style="font-size:0.92rem;">Course en direct · Lomé</strong>
-                  <span style="font-size:0.68rem;background:#FFE8D6;color:#E85D04;padding:3px 9px;border-radius:99px;font-weight:700;">En route</span>
+                  <span style="font-size:0.68rem;background:#EAF1FF;color:#075CE5;padding:3px 9px;border-radius:99px;font-weight:700;">En route</span>
                 </div>
 
                 <div class="lome-map-box">
                   <svg class="map-canvas" viewBox="0 0 260 210" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <rect width="260" height="210" fill="#F4EFE6"/>
+                    <rect width="260" height="210" fill="#FFFFFF"/>
                     <path d="M170 210L260 162V210H170Z" fill="#DCEEF8"/>
                     <path d="M165 210L260 158" stroke="#93C5FD" stroke-width="2"/>
                     <rect x="16" y="20" width="54" height="34" rx="6" fill="#EAE3D5"/>
@@ -1575,8 +1767,8 @@
                     <rect x="22" y="142" width="74" height="44" rx="6" fill="#EAE3D5"/>
                     <rect x="114" y="140" width="54" height="40" rx="6" fill="#EAE3D5"/>
                     <path d="M0 65H260M0 132H260M82 0V210M166 0V210" stroke="#FFFFFF" stroke-width="6"/>
-                    <path d="M38 155L112 120L178 78L222 42" stroke="rgba(232,93,4,0.22)" stroke-width="7" stroke-linecap="round"/>
-                    <path d="M38 155L112 120L178 78L222 42" stroke="#E85D04" stroke-width="3" stroke-dasharray="5 5" stroke-linecap="round"/>
+                    <path d="M38 155L112 120L178 78L222 42" stroke="rgba(7,92,229,0.22)" stroke-width="7" stroke-linecap="round"/>
+                    <path d="M38 155L112 120L178 78L222 42" stroke="#075CE5" stroke-width="3" stroke-dasharray="5 5" stroke-linecap="round"/>
                     <circle cx="38" cy="155" r="6" fill="#141413"/>
                     <circle cx="38" cy="155" r="2.5" fill="#FFFFFF"/>
                     <text x="16" y="172" fill="#141413" font-size="8.5" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">Tokoin</text>
@@ -1585,8 +1777,8 @@
                     <text x="204" y="30" fill="#15803D" font-size="8.5" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">Agoè</text>
 
                     <g class="rider-marker">
-                      <circle cx="0" cy="0" r="15" fill="rgba(232, 93, 4, 0.22)"/>
-                      <circle cx="0" cy="0" r="11" fill="#E85D04" stroke="#FFFFFF" stroke-width="2"/>
+                      <circle cx="0" cy="0" r="15" fill="rgba(7, 92, 229, 0.22)"/>
+                      <circle cx="0" cy="0" r="11" fill="#075CE5" stroke="#FFFFFF" stroke-width="2"/>
                       <circle cx="-4" cy="3" r="2.2" fill="#FFFFFF"/>
                       <circle cx="4.5" cy="3" r="2.2" fill="#FFFFFF"/>
                       <path d="M-4 3L-1 -2H3L4.5 3M0 -2L2 -5H4.5" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -1712,7 +1904,7 @@
         </div>
 
         <div class="compare-card yelen">
-          <h3>Approche ZEMPRO </h3>
+          <h3>Approche LivreurPlus Togo (Livreur+ TOGO)</h3>
           <ul class="compare-list">
             <li><span class="icon-check">✓</span><div><strong>Prise en charge immédiate sur WhatsApp</strong><br>Un seul numéro direct (+228 99 50 06 69) pour déclencher votre course en quelques secondes.</div></li>
             <li><span class="icon-check">✓</span><div><strong>Couverture complète du Grand Lomé</strong><br>De Baguida à Adidogomé, d'Agoè au Centre-ville, nos livreurs maîtrisent chaque axe.</div></li>
@@ -1823,7 +2015,7 @@
       <div class="live-map-banner">
         <div class="wide-map-container">
           <svg viewBox="0 0 540 250" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect width="540" height="250" fill="#F4EFE6"/>
+            <rect width="540" height="250" fill="#FFFFFF"/>
             <path d="M0 250L540 198V250H0Z" fill="#DCEEF8"/>
             <path d="M0 248L540 196" stroke="#93C5FD" stroke-width="2.5"/>
             <rect x="24" y="22" width="110" height="48" rx="8" fill="#EAE3D5"/>
@@ -1834,20 +2026,20 @@
             <rect x="318" y="92" width="190" height="58" rx="8" fill="#EAE3D5"/>
             <rect x="24" y="170" width="180" height="34" rx="8" fill="#EAE3D5"/>
             <path d="M0 80H540M0 160H540M146 0V250M304 0V250" stroke="#FFFFFF" stroke-width="7"/>
-            <path d="M55 185L195 145L335 95L465 55" stroke="rgba(232,93,4,0.22)" stroke-width="9" stroke-linecap="round"/>
-            <path d="M55 185L195 145L335 95L465 55" stroke="#E85D04" stroke-width="3.5" stroke-dasharray="7 6" stroke-linecap="round"/>
+            <path d="M55 185L195 145L335 95L465 55" stroke="rgba(7,92,229,0.22)" stroke-width="9" stroke-linecap="round"/>
+            <path d="M55 185L195 145L335 95L465 55" stroke="#075CE5" stroke-width="3.5" stroke-dasharray="7 6" stroke-linecap="round"/>
             <circle cx="55" cy="185" r="7" fill="#141413"/>
             <text x="26" y="208" fill="#141413" font-size="12" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">Adidogomé</text>
-            <circle cx="195" cy="145" r="5" fill="#E85D04"/>
+            <circle cx="195" cy="145" r="5" fill="#075CE5"/>
             <text x="170" y="131" fill="#5C5852" font-size="11" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">Tokoin</text>
-            <circle cx="335" cy="95" r="5" fill="#E85D04"/>
+            <circle cx="335" cy="95" r="5" fill="#075CE5"/>
             <text x="310" y="81" fill="#5C5852" font-size="11" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">Hédzranawoé</text>
             <circle cx="465" cy="55" r="8" fill="#16A34A"/>
             <text x="440" y="36" fill="#15803D" font-size="12" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">Baguida</text>
 
             <g class="wide-rider">
-              <circle cx="0" cy="0" r="20" fill="rgba(232, 93, 4, 0.2)"/>
-              <circle cx="0" cy="0" r="14" fill="#E85D04" stroke="#FFFFFF" stroke-width="2.5"/>
+              <circle cx="0" cy="0" r="20" fill="rgba(7, 92, 229, 0.2)"/>
+              <circle cx="0" cy="0" r="14" fill="#075CE5" stroke="#FFFFFF" stroke-width="2.5"/>
               <circle cx="-5.5" cy="4" r="2.8" fill="#FFFFFF"/>
               <circle cx="5.5" cy="4" r="2.8" fill="#FFFFFF"/>
               <path d="M-5.5 4L-1.5 -2.5H3.5L5.5 4M0 -2.5L2.5 -6.5H5.5" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
@@ -1877,23 +2069,23 @@
         <div class="step-card">
           <div class="step-num">1</div>
           <h3>Indiquez le trajet</h3>
-          <p style="color:var(--text-muted);font-size:0.92rem;margin-top:6px;">Point de départ, quartier de destination et nature du colis.</p>
+          <p style="color:#FFFFFF;font-size:0.92rem;margin-top:6px;">Point de départ, quartier de destination et nature du colis.</p>
         </div>
         <div class="step-card">
           <div class="step-num">2</div>
           <h3>Un coursier est affecté</h3>
-          <p style="color:var(--text-muted);font-size:0.92rem;margin-top:6px;">Confirmation immédiate via WhatsApp au +228 99 50 06 69.</p>
+          <p style="color:#FFFFFF;font-size:0.92rem;margin-top:6px;">Confirmation immédiate via WhatsApp au +228 99 50 06 69.</p>
         </div>
         <div class="step-card">
           <div class="step-num">3</div>
           <div class="live-pill"><span class="live-dot"></span> Colis livré · Mixx / Moov / Cash</div>
           <h3>Livraison & encaissement</h3>
-          <p style="color:var(--text-muted);font-size:0.92rem;margin-top:6px;">Remise en main propre et encaissement sécurisé si demandé.</p>
+          <p style="color:#FFFFFF;font-size:0.92rem;margin-top:6px;">Remise en main propre et encaissement sécurisé si demandé.</p>
         </div>
         <div class="step-card">
           <div class="step-num">4</div>
           <h3>Confirmation reçue</h3>
-          <p style="color:var(--text-muted);font-size:0.92rem;margin-top:6px;">Vous êtes notifié dès que le destinataire reçoit sa commande.</p>
+          <p style="color:#FFFFFF;font-size:0.92rem;margin-top:6px;">Vous êtes notifié dès que le destinataire reçoit sa commande.</p>
         </div>
       </div>
     </div>
@@ -1994,7 +2186,7 @@
   <div class="container">
     <section class="final-cta reveal">
       <h2>Votre partenaire de livraison express pour accélérer vos activités à Lomé.</h2>
-      <p style="color:#B5B2AC;max-width:600px;margin:0 auto 28px;font-size:1rem;">
+      <p style="max-width:600px;margin:0 auto 28px;font-size:1rem;">
         Commandes clients, colis, documents et partenariats restaurants, boutiques et sites e-commerce au Togo.
       </p>
       <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
@@ -2009,10 +2201,10 @@
     <div class="modal-card">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
         <h3 style="font-size:1.25rem;font-weight:800;" id="modalTitle">Devenir partenaire</h3>
-        <button onclick="closeModal()" style="background:none;border:none;font-size:1.5rem;cursor:pointer;line-height:1;">×</button>
+        <button class="modal-close" onclick="closeModal()" aria-label="Fermer">×</button>
       </div>
       <p style="color:var(--text-muted);font-size:0.88rem;margin-bottom:16px;">
-        Rejoignez ZEMPRO Togo en tant que restaurant, boutique, site e-commerce ou livreur à Lomé.
+        Rejoignez LivreurPlus Togo en tant que restaurant, boutique, site e-commerce ou livreur à Lomé.
       </p>
       <form onsubmit="submitExpertForm(event)">
         <input type="text" id="partner-name" class="modal-field" placeholder="Nom ou enseigne (ex: Boutique Kayi)" required />
@@ -2036,7 +2228,9 @@
       <div class="footer-grid">
         <div>
           <a href="#" class="logo" style="margin-bottom:10px;"><img src="ze.png" alt="ZE PRO"></a>
-          <p style="margin-bottom:10px;">Service de livraison express et de courses à Lomé, au Togo.</p>
+          <div class="footer-group-title">ZEMPRO</div>
+          <p class="footer-group-note">Le groupe de transport et de logistique intelligente.</p>
+          <p style="margin-bottom:10px;">Livreurplus est une marque de ZEMPRO, dédiée à la collecte, au stockage, à la livraison et à l'expédition.</p>
           <p style="font-size:0.84rem;">Tél / WhatsApp : <strong>+228 99 50 06 69</strong></p>
         </div>
         <div class="footer-col">
@@ -2059,7 +2253,7 @@
         </div>
       </div>
       <div style="border-top:1px solid var(--border-light);padding-top:22px;font-size:0.84rem;">
-        © 2026 ZEMPRO Togo (ZEMPRO TOGO) — Lomé, Togo. Tous droits réservés.
+        © 2026 ZEMPRO · Livreurplus — Lomé, Togo. Tous droits réservés.
       </div>
     </div>
   </footer>
@@ -2076,15 +2270,17 @@
     });
 
     const phraseEl = document.getElementById('animated-phrase');
-    const text = phraseEl.textContent;
-    phraseEl.textContent = '';
-    [...text].forEach((char, i) => {
-      const span = document.createElement('span');
-      span.textContent = char === ' ' ? '\u00A0' : char;
-      span.className = 'char-anim';
-      span.style.animationDelay = `${1.9 + i * 0.055}s`;
-      phraseEl.appendChild(span);
-    });
+    const phrases = ['CONNECTONS LES TERRITOIRES', 'SIMPLIFIONS LES ECHANGES', 'CONSTRUISONS LA LOGISTIQUE DE DEMAIN'];
+    let phraseIndex = 0;
+
+    window.setInterval(() => {
+      phraseEl.classList.add('is-changing');
+      window.setTimeout(() => {
+        phraseIndex = (phraseIndex + 1) % phrases.length;
+        phraseEl.textContent = phrases[phraseIndex];
+        phraseEl.classList.remove('is-changing');
+      }, 250);
+    }, 2500);
 
     const tabs = document.querySelectorAll('.phone-tab');
     const screens = document.querySelectorAll('.screen-view');
