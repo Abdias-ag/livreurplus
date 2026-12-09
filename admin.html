@@ -189,8 +189,8 @@
       width: 100%;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+      justify-content: flex-start;
+      gap: 8px;
       padding: 10px 12px;
       border-radius: 12px;
       border: none;
@@ -206,7 +206,15 @@
     }
     .nav-item:hover { background: rgba(255,255,255,0.08); color: #fff; }
     .nav-item.active { background: var(--brand-orange); color: #fff; }
+    .nav-icon {
+      display: block;
+      width: 20px;
+      height: 20px;
+      flex: 0 0 20px;
+    }
+    .nav-label { min-width: 0; }
     .nav-count {
+      margin-left: auto;
       background: rgba(255,255,255,0.16);
       color: #fff;
       font-size: 0.7rem;
@@ -237,6 +245,7 @@
     }
     .topbar-left { display: flex; align-items: center; gap: 12px; }
     .mobile-menu-btn { display: none; }
+    .sidebar-collapse-btn { display: none; }
     .topbar-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 
     .content-wrap {
@@ -549,6 +558,102 @@
     @media (min-width: 981px) {
       .admin-shell.active { grid-template-columns: 248px minmax(0, 1fr); }
       .sidebar { position: sticky; }
+      .sidebar-collapse-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 30px;
+        width: 30px;
+        height: 30px;
+        padding: 0;
+        border: 1px solid rgba(7,92,229,.18);
+        border-radius: 9px;
+        background: #FFFFFF;
+        color: var(--blue);
+        cursor: pointer;
+      }
+      .sidebar-collapse-btn:hover,
+      .sidebar-collapse-btn:focus-visible {
+        background: var(--blue-soft);
+      }
+      .sidebar-collapse-btn svg {
+        width: 17px;
+        height: 17px;
+        transition: transform .2s ease;
+      }
+      .sidebar-collapsed.active {
+        grid-template-columns: 76px minmax(0, 1fr);
+      }
+      .sidebar-collapsed .sidebar {
+        width: 76px;
+        padding-right: 8px;
+        padding-left: 8px;
+      }
+      .sidebar-collapsed .sidebar-brand {
+        padding-right: 0;
+        padding-left: 0;
+      }
+      .sidebar-collapsed .sidebar-brand-top {
+        flex-direction: column;
+        gap: 8px;
+      }
+      .sidebar-collapsed .sidebar-brand .logo {
+        margin: 0;
+        padding: 4px;
+      }
+      .sidebar-collapsed .sidebar-brand .logo img {
+        width: 48px;
+      }
+      .sidebar-collapsed .sidebar-sub,
+      .sidebar-collapsed .nav-group-label,
+      .sidebar-collapsed .nav-label,
+      .sidebar-collapsed .sidebar-footer #sidebarUserName,
+      .sidebar-collapsed .sidebar-footer #sidebarUserRole,
+      .sidebar-collapsed .logout-label {
+        display: none;
+      }
+      .sidebar-collapsed .sidebar-collapse-btn svg {
+        transform: rotate(180deg);
+      }
+      .sidebar-collapsed .sidebar-nav {
+        padding-right: 0;
+        padding-left: 0;
+      }
+      .sidebar-collapsed .nav-item {
+        position: relative;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        margin: 0 auto 6px;
+        padding: 0;
+      }
+      .sidebar-collapsed .nav-count {
+        position: absolute;
+        top: -3px;
+        right: -4px;
+        min-width: 17px;
+        padding: 1px 4px;
+        font-size: .62rem;
+        line-height: 1.3;
+      }
+      .sidebar-collapsed .sidebar-footer {
+        padding-right: 0;
+        padding-left: 0;
+      }
+      .sidebar-collapsed .sidebar-footer .btn {
+        display: flex;
+        justify-content: center;
+        width: 44px !important;
+        height: 40px;
+        min-height: 40px;
+        margin: 0 auto;
+        padding: 0;
+      }
+      .sidebar-collapsed .logout-icon {
+        display: block !important;
+        width: 18px;
+        height: 18px;
+      }
     }
     @media (max-width: 1200px) {
       .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -604,10 +709,17 @@
       padding: 2px 4px 14px;
       border-bottom: 1px solid rgba(255,255,255,.10);
     }
+    .sidebar-brand-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
     .sidebar-brand .logo {
       display: inline-flex;
       width: fit-content;
-      margin-bottom: 10px;
+      margin-bottom: 0;
       padding: 6px 10px;
       border-radius: 10px;
       background: #FFFFFF;
@@ -649,6 +761,100 @@
     @media (max-width: 980px) {
       .sidebar { overflow: hidden; }
       .sidebar-nav { min-height: 0; }
+      .sidebar-collapse-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 30px;
+        width: 30px;
+        height: 30px;
+        padding: 0;
+        border: 1px solid rgba(7,92,229,.18);
+        border-radius: 9px;
+        background: #FFFFFF;
+        color: var(--blue);
+        cursor: pointer;
+      }
+      .sidebar-collapse-btn:hover,
+      .sidebar-collapse-btn:focus-visible {
+        background: var(--blue-soft);
+      }
+      .sidebar-collapse-btn svg {
+        width: 17px;
+        height: 17px;
+        transition: transform .2s ease;
+      }
+      .sidebar-collapsed .sidebar {
+        width: 76px;
+        padding-right: 8px;
+        padding-left: 8px;
+      }
+      .sidebar-collapsed .sidebar-brand {
+        padding-right: 0;
+        padding-left: 0;
+      }
+      .sidebar-collapsed .sidebar-brand-top {
+        flex-direction: column;
+        gap: 8px;
+      }
+      .sidebar-collapsed .sidebar-brand .logo {
+        margin: 0;
+        padding: 4px;
+      }
+      .sidebar-collapsed .sidebar-brand .logo img {
+        width: 48px;
+      }
+      .sidebar-collapsed .sidebar-sub,
+      .sidebar-collapsed .nav-group-label,
+      .sidebar-collapsed .nav-label,
+      .sidebar-collapsed .sidebar-footer #sidebarUserName,
+      .sidebar-collapsed .sidebar-footer #sidebarUserRole,
+      .sidebar-collapsed .logout-label {
+        display: none;
+      }
+      .sidebar-collapsed .sidebar-collapse-btn svg {
+        transform: rotate(180deg);
+      }
+      .sidebar-collapsed .sidebar-nav {
+        padding-right: 0;
+        padding-left: 0;
+      }
+      .sidebar-collapsed .nav-item {
+        position: relative;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        margin: 0 auto 6px;
+        padding: 0;
+        gap: 0;
+      }
+      .sidebar-collapsed .nav-count {
+        position: absolute;
+        top: -3px;
+        right: -4px;
+        min-width: 17px;
+        padding: 1px 4px;
+        font-size: .62rem;
+        line-height: 1.3;
+      }
+      .sidebar-collapsed .sidebar-footer {
+        padding-right: 0;
+        padding-left: 0;
+      }
+      .sidebar-collapsed .sidebar-footer .btn {
+        display: flex;
+        justify-content: center;
+        width: 44px !important;
+        height: 40px;
+        min-height: 40px;
+        margin: 0 auto;
+        padding: 0;
+      }
+      .sidebar-collapsed .logout-icon {
+        display: block !important;
+        width: 18px;
+        height: 18px;
+      }
     }
 
   </style>
@@ -706,68 +912,92 @@
   <div id="adminShell" class="admin-shell">
     <aside class="sidebar" id="sidebar">
       <div class="sidebar-brand">
-        <a href="index.html" class="logo"><img src="ze.png" alt="ZE PRO"></a>
+        <div class="sidebar-brand-top">
+          <a href="index.html" class="logo"><img src="ze.png" alt="ZE PRO"></a>
+          <button type="button" class="sidebar-collapse-btn" id="sidebarCollapseBtn" aria-label="Réduire le menu latéral" aria-expanded="true" aria-controls="adminShell" title="Réduire le menu latéral" onclick="toggleSidebarCollapse()">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="m14.5 5-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
         <div class="sidebar-sub">Centre de contrôle · Lomé</div>
       </div>
 
       <nav class="sidebar-nav" aria-label="Navigation principale">
         <div class="nav-group-label">Opérations</div>
-        <button class="nav-item active" data-view="dashboard" onclick="switchView('dashboard', this)">
-          <span>Tableau de bord</span>
+        <button class="nav-item active" data-view="dashboard" aria-label="Tableau de bord" title="Tableau de bord" onclick="switchView('dashboard', this)">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.8"/><rect x="14" y="3" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.8"/><rect x="3" y="14" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.8"/><rect x="14" y="14" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.8"/></svg>
+          <span class="nav-label">Tableau de bord</span>
         </button>
-        <button class="nav-item" data-view="orders" onclick="switchView('orders', this)">
-          <span>Commandes</span>
+        <button class="nav-item" data-view="orders" aria-label="Commandes" title="Commandes" onclick="switchView('orders', this)">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4.5h14v15H5zM8 8h8M8 12h8M8 16h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="nav-label">Commandes</span>
           <span class="nav-count" id="navOrderCount">0</span>
         </button>
-        <button class="nav-item" data-view="riders" onclick="switchView('riders', this)">
-          <span>Livreurs</span>
+        <button class="nav-item" data-view="riders" aria-label="Livreurs" title="Livreurs" onclick="switchView('riders', this)">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="6" cy="17" r="3" stroke="currentColor" stroke-width="1.8"/><circle cx="18" cy="17" r="3" stroke="currentColor" stroke-width="1.8"/><path d="m6 17 4-7h4l4 7m-6-7 2-3h3m-7 3 3 4h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="nav-label">Livreurs</span>
           <span class="nav-count" id="navRiderCount">0</span>
         </button>
-        <button class="nav-item" data-view="clients" onclick="switchView('clients', this)">
-          <span>Clients</span>
+        <button class="nav-item" data-view="clients" aria-label="Clients" title="Clients" onclick="switchView('clients', this)">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="3.5" stroke="currentColor" stroke-width="1.8"/><path d="M5 20c.7-3.2 3.2-5 7-5s6.3 1.8 7 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <span class="nav-label">Clients</span>
         </button>
 
         <div class="nav-group-label">Finance & Offres</div>
-        <button class="nav-item" data-view="finance" onclick="switchView('finance', this)">
-          <span>Paiements & Finances</span>
+        <button class="nav-item" data-view="finance" aria-label="Paiements & Finances" title="Paiements & Finances" onclick="switchView('finance', this)">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M3 10h18m-14 5h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <span class="nav-label">Paiements & Finances</span>
         </button>
-        <button class="nav-item" data-view="pricing" onclick="switchView('pricing', this)">
-          <span>Tarifs & Services</span>
+        <button class="nav-item" data-view="pricing" aria-label="Tarifs & Services" title="Tarifs & Services" onclick="switchView('pricing', this)">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5h9l7 7-8 8-8-8z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="9" cy="10" r="1.2" fill="currentColor"/></svg>
+          <span class="nav-label">Tarifs & Services</span>
         </button>
-        <button class="nav-item" data-view="reports" onclick="switchView('reports', this)">
-          <span>Rapports & Exports</span>
+        <button class="nav-item" data-view="reports" aria-label="Rapports & Exports" title="Rapports & Exports" onclick="switchView('reports', this)">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20V12h4v8m4 0V5h4v15m4 0V9h4v11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="nav-label">Rapports & Exports</span>
         </button>
 
         <div class="nav-group-label">Qualité & Sécurité</div>
-        <button class="nav-item" data-view="tickets" onclick="switchView('tickets', this)">
-          <span>Réclamations & Incidents</span>
+        <button class="nav-item" data-view="tickets" aria-label="Réclamations & Incidents" title="Réclamations & Incidents" onclick="switchView('tickets', this)">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-3 2v-6a7.5 7.5 0 1 1 17-3.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12.5 7v5m0 3h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <span class="nav-label">Réclamations & Incidents</span>
           <span class="nav-count" id="navTicketCount">0</span>
         </button>
-        <button class="nav-item" data-view="notifications" onclick="switchView('notifications', this)">
-          <span>Notifications</span>
+        <button class="nav-item" data-view="notifications" aria-label="Notifications" title="Notifications" onclick="switchView('notifications', this)">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12a2 2 0 0 0 4 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="nav-label">Notifications</span>
         </button>
-        <button class="nav-item" data-view="alerts" onclick="switchView('alerts', this)">
-          <span>Alertes & Surveillance</span>
+        <button class="nav-item" data-view="alerts" aria-label="Alertes & Surveillance" title="Alertes & Surveillance" onclick="switchView('alerts', this)">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m12 3 9 16H3L12 3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 9v4m0 3h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <span class="nav-label">Alertes & Surveillance</span>
           <span class="nav-count" id="navAlertCount">0</span>
         </button>
-        <button class="nav-item" data-view="admins" onclick="switchView('admins', this)">
-          <span>Admins & RBAC</span>
+        <button class="nav-item" data-view="admins" aria-label="Admins & RBAC" title="Admins & RBAC" onclick="switchView('admins', this)">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="9" cy="8" r="3" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 19c.6-2.7 2.4-4 5.5-4s4.9 1.3 5.5 4m1-8a3 3 0 1 0 0-6m1 10c2.2.2 3.5 1.5 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <span class="nav-label">Admins & RBAC</span>
         </button>
-        <button class="nav-item" data-view="audit" onclick="switchView('audit', this)">
-          <span>Journal d'audit</span>
+        <button class="nav-item" data-view="audit" aria-label="Journal d'audit" title="Journal d'audit" onclick="switchView('audit', this)">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="nav-label">Journal d'audit</span>
         </button>
-        <button class="nav-item" data-view="backups" onclick="switchView('backups', this)">
-          <span>Sauvegardes & PRA</span>
+        <button class="nav-item" data-view="backups" aria-label="Sauvegardes & PRA" title="Sauvegardes & PRA" onclick="switchView('backups', this)">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 18.5h12a4 4 0 0 0 .4-8A6.5 6.5 0 0 0 6 9a4.8 4.8 0 0 0 0 9.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 15V9m-2.5 2.5L12 9l2.5 2.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="nav-label">Sauvegardes & PRA</span>
         </button>
-        <button class="nav-item" data-view="settings" onclick="switchView('settings', this)">
-          <span>Paramètres généraux</span>
+        <button class="nav-item" data-view="settings" aria-label="Paramètres généraux" title="Paramètres généraux" onclick="switchView('settings', this)">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.8"/><path d="m19.4 15 .1.1 1.3 1-1.5 2.6-1.6-.6a7.7 7.7 0 0 1-1.5.9l-.3 1.7h-3l-.3-1.7a7.7 7.7 0 0 1-1.5-.9l-1.6.6L8 16.1l1.3-1a7.1 7.1 0 0 1 0-1.8L8 12.2l1.5-2.6 1.6.6a7.7 7.7 0 0 1 1.5-.9l.3-1.7h3l.3 1.7a7.7 7.7 0 0 1 1.5.9l1.6-.6 1.5 2.6-1.3 1a7.1 7.1 0 0 1-.1 1.8Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          <span class="nav-label">Paramètres généraux</span>
         </button>
       </nav>
 
       <div class="sidebar-footer">
         <div style="font-size:0.78rem;color:#E5E7EB;font-weight:700;" id="sidebarUserName">—</div>
         <div style="font-size:0.72rem;color:#FB923C;margin-bottom:10px;" id="sidebarUserRole">—</div>
-        <button class="btn btn-secondary btn-sm" style="width:100%;" onclick="logout('Déconnexion manuelle')">Se déconnecter</button>
+        <button class="btn btn-secondary btn-sm" style="width:100%;" aria-label="Se déconnecter" title="Se déconnecter" onclick="logout('Déconnexion manuelle')">
+          <svg class="logout-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="display:none;"><path d="M10 17l5-5-5-5m5 5H3m9-9h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="logout-label">Se déconnecter</span>
+        </button>
       </div>
     </aside>
 
@@ -1507,6 +1737,16 @@
 
     function toggleSidebar() {
       document.getElementById('sidebar').classList.toggle('open');
+    }
+
+    function toggleSidebarCollapse() {
+      const shell = document.getElementById('adminShell');
+      const button = document.getElementById('sidebarCollapseBtn');
+      const isCollapsed = shell.classList.toggle('sidebar-collapsed');
+      const label = isCollapsed ? 'Agrandir le menu latéral' : 'Réduire le menu latéral';
+      button.setAttribute('aria-expanded', String(!isCollapsed));
+      button.setAttribute('aria-label', label);
+      button.title = label;
     }
 
     /* =========================================================================
